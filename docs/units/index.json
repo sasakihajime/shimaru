@@ -1,7 +1,14 @@
 {
-  "about": "単元しらべデータベースの目次。status: todo（未着手）/ draft（調べ中）/ done（出典を本文で確認ずみ）。データは docs/units/<id>.json、保護者向け要約は <id>.md。",
-  "schema": 2,
+  "about": "単元しらべデータベースの目次。status: todo（未着手）/ draft（調べ中・エージェントが付ける上限）/ done（Hajime が確認して付ける）。データは <id>.json、保護者向け要約は <id>.md（tools/units_md.py で生成）。",
+  "schema": 3,
   "units": [
-    {"id": "g3_divr", "name": "あまりのあるわり算", "grade": 3, "subject": "sansu", "status": "done", "updated": "2026-12-11"}
+    {
+      "id": "g3_divr",
+      "name": "あまりのあるわり算",
+      "grade": 3,
+      "subject": "sansu",
+      "status": "draft",
+      "updated": "2026-12-11"
+    }
   ]
 }
