@@ -81,5 +81,9 @@ npm test                      # build + check + repeat
 - 問題ごとに変わる読み上げ（説明・のぞき・橋）は端末の声（speechSynthesis）。
 - 読みの補正：「しまる」→シマル、「むぎさん」→ムギさん。
 
+## 単元しらべデータベース
+- `docs/units/`：単元ごとの子ども向けカード（予想→おどろき→つぎの問い）と、大人向けの背景・つながり（目的は「知るって たのしい」）。しくみは `docs/units/README.md`、新しい単元は `docs/units/PROMPT.md`。
+- 点検 `python3 tools/check_units.py --write`（出典・タグ・3年までの漢字）、保護者向け要約の生成 `python3 tools/units_md.py <id>`。`status: done` は Hajime が付ける。
+
 ## これからやること
 - `docs/roadmap.md` を見る（単元に入る前の「授業」機能の案など）。

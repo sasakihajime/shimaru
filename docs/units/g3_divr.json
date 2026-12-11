@@ -1,0 +1,1448 @@
+{
+  "schema": 3,
+  "id": "g3_divr",
+  "name": "あまりのあるわり算",
+  "grade": 3,
+  "subject": "sansu",
+  "status": "draft",
+  "updated": "2026-12-11",
+  "core": [
+    "amari"
+  ],
+  "reviewed": {
+    "facts": {
+      "by": "Fable（別エージェント）",
+      "on": "2026-12-11",
+      "result": "要修正（F1〜F5）→ 修正ずみ。再確認は未実施。本文照合は fulltext の出典のみ。"
+    },
+    "kid": {
+      "by": "Fable（別エージェント）",
+      "on": "2026-12-11",
+      "result": "要修正（K1〜K6）→ 修正ずみ。再確認は未実施。"
+    }
+  },
+  "mugi_questions": [],
+  "picks": [
+    {
+      "ref": "birthday",
+      "why": "本人の たんじょう日なので 自分ごと。予想→確かめが 5分で できる。"
+    },
+    {
+      "ref": "mini105",
+      "why": "手品として 家族の前で 成功できる。表を作れば しくみに 自分で 気づける。"
+    },
+    {
+      "ref": "nicchi",
+      "why": "毎日の ことばに わり算が かくれている おどろき。予想の 選択肢が 作りやすい。"
+    }
+  ],
+  "cards": [
+    {
+      "id": "birthday",
+      "type": "try",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "ことしの たんじょう日が 月よう日なら、らいねんの たんじょう日は 何よう日だと 思う？",
+        "choices": [
+          "月よう日（同じ）",
+          "火よう日（1つ すすむ）",
+          "日よう日（1つ もどる）"
+        ]
+      },
+      "how": "1年は 365日。これは 52週間と 1日（365÷7の 計算は 4年で 習うので、ここは おとなが おしえて よい）。今年の誕生日の曜日を調べ、来年を予想してから、カレンダーやスマホで確かめる。2月29日をまたぐ年は2つ進む。",
+      "reveal": "たいてい 1つ すすんで 火よう日。1年は 365日で、52しゅうかんと 1日。7日ずつ ぐるっと もどって、のこりの 1日 ぶん だけ ずれるんだ。",
+      "next": "あいだに 2月29日が 入る 年は、どう なるかな？",
+      "needs_tools": "カレンダーか スマホ",
+      "time": "5分",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "log": [],
+      "wow": 2
+    },
+    {
+      "id": "mini105",
+      "type": "try",
+      "when": "hook",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "1から 15までの 数を 1つ 思って。3こずつ、5こずつ ならべた ときの「のこり」を 聞くだけで、しまるは その 数を 当てられると 思う？",
+        "choices": [
+          "当てられる",
+          "むり"
+        ]
+      },
+      "how": "思った数を3でわったあまり（a）と5でわったあまり（b）を聞く。子どもには「思った数だけ おはじきを とって、3こずつ ならべて のこった 数。ぴったりなら 0」と言うと答えやすい（1÷3のように商が0になる場合も、そのまま「のこり1」と数えられる）。a×10＋b×6を計算し、15より大きければ15を引けるだけ引く。結果が0になったら15。例：7なら a=1, b=2 → 10＋12＝22 → 22−15＝7。1〜15の表（3のあまり・5のあまり）を作ると、同じ組み合わせが二度出ないことに気づける。",
+      "reveal": "当たった！ 1から 15までは、3と 5の あまりの くみあわせが ぜんぶ ちがう から、あまりを 聞けば 数が きまるんだ。",
+      "next": "もっと 大きい 数（1から 100）を 当てる には？ → えど時代の 本に のっている「百五げん」（3・5・7の あまり。おとなと いっしょに）",
+      "needs_tools": "紙と えんぴつ",
+      "time": "10分",
+      "concepts": [
+        "asobi",
+        "kimari"
+      ],
+      "basis": "calc",
+      "sources": [
+        "ndl_crt",
+        "ccn_terakoya"
+      ],
+      "note": "小型版（3と5、15）は百五減の考え方を縮めた作例。『塵劫記』にあるのは3・5・7の版。",
+      "log": [],
+      "wow": 2
+    },
+    {
+      "id": "nicchi",
+      "type": "hee",
+      "when": "hook",
+      "needs": [],
+      "ask": {
+        "q": "「にっちも さっちも いかない」（どうにも ならない）という ことば。何から 生まれたと 思う？",
+        "choices": [
+          "そろばんの わり算",
+          "魚の 名前",
+          "天気の ことば"
+        ]
+      },
+      "reveal": "そろばんの わり算！ むかしの わり算の 九九で「にっち」は 2で わる、「さっち」は 3で わる こと。2でも 3でも わりきれない、つまり 計算が うまく いかない ことから 生まれた ことば なんだって。",
+      "next": "ほかにも、算数から 生まれた ことばは あるかな？",
+      "fact": "「二進も三進も」は割り算九九から来た語で、2でも3でも割り切れないことから、計算が合わない→身動きできない様子を言うようになった（大阪市立中央図書館のレファレンス回答）。",
+      "quote": "「にっちもさっちも」も割り算の九九から来た言葉です。漢字で書くと「二進も三進も」で、2でも3でも 割り切れないことから…",
+      "wow": 3,
+      "concepts": [
+        "kotoba",
+        "dougu"
+      ],
+      "basis": "source",
+      "sources": [
+        "ndl_crd_warizan"
+      ],
+      "log": []
+    },
+    {
+      "id": "calendar7",
+      "type": "try",
+      "when": "hook",
+      "needs": [
+        "g2_kuku"
+      ],
+      "ask": {
+        "q": "カレンダーの たての れつ（同じ よう日）は、数が いくつずつ ふえていると 思う？",
+        "choices": [
+          "1ずつ",
+          "7ずつ",
+          "10ずつ"
+        ]
+      },
+      "how": "カレンダーの同じ曜日の列を上から読む。次に「きょうから20日後」をカレンダーで数えて曜日を確かめ、20÷7＝2あまり6 の「あまり6」と比べる。",
+      "reveal": "7ずつ！ 1しゅうかんは 7日だから。20日後は、2しゅう すすんで（14日）、あまりの 6日 ぶん すすんだ よう日に なるよ。",
+      "next": "100日後は 何よう日？（おとなと いっしょに）",
+      "needs_tools": "カレンダー",
+      "time": "5分",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "log": [],
+      "wow": 2
+    },
+    {
+      "id": "sunzi23",
+      "type": "try",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "「3こずつ 数えると 2こ あまり、5こずつ だと 3こ、7こずつ だと 2こ あまる」数。20より 大きい？ 小さい？",
+        "choices": [
+          "20より 小さい",
+          "20より 大きい"
+        ]
+      },
+      "how": "おはじきや豆を、1こずつ増やしながら3こずつ・5こずつ・7こずつ並べ、あまりが2・3・2になる数をさがす。",
+      "reveal": "答えは 23！ これは 1500年 いじょう 前の 中国の 本『そんしさんけい』に のっている なぞなぞ なんだ。",
+      "next": "23の ほかにも 答えは ある？（ある。23に 105を たした 128 など）",
+      "fact": "『孫子算経』下巻 第26題「今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何」。答曰二十三。",
+      "needs_tools": "おはじき・まめ 30こくらい",
+      "time": "15分",
+      "concepts": [
+        "asobi",
+        "matomari"
+      ],
+      "basis": "source",
+      "sources": [
+        "yawnoc_suntzu",
+        "mactutor_sunzi"
+      ],
+      "log": [],
+      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
+      "wow": 2
+    },
+    {
+      "id": "collatz",
+      "type": "nazo",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "数を 1つ えらぶ。2で わりきれる 数（ぐうすう）なら 半分に、わりきれない 数（きすう）なら 3ばいして 1を たす。これを くりかえすと、さいごは どうなると 思う？",
+        "choices": [
+          "どんどん 大きく なる",
+          "いつか 1に なる",
+          "わからない"
+        ]
+      },
+      "how": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 のように、小さい数から試す。1になったらおしまい（そのあとは 4→2→1 をくり返すだけ）。27のように長くかかる数は、おとなと電たくで。",
+      "reveal": "ためした 数は ぜんぶ 1に なった でしょう？ でも「どんな 数でも かならず 1に なる」と 言いきれた 人は、世界中で まだ だれも いないんだ。",
+      "next": "1から 20の 中で、1に なるまで いちばん 長く かかる 数は どれかな？",
+      "fact": "コラッツ予想。未解決。2^71（約2.36×10^21）までのすべての数でコンピュータにより確かめられている。",
+      "wow": 3,
+      "concepts": [
+        "kimari",
+        "nakama"
+      ],
+      "basis": "source",
+      "sources": [
+        "wiki_collatz"
+      ],
+      "log": [],
+      "quote": "Collatz conjecture: open problem … do all positive integers converge to 1? checked by computer for all starting values up to 2^71"
+    }
+  ],
+  "curriculum": {
+    "ref": "小学校学習指導要領（平成29年告示）算数 第3学年 A(4) 除法",
+    "summary": "本文：「除法の意味について理解し，それが用いられる場合について知ること。また，余りについて知ること。」解説（p.147）：「除法には割り切れない場合があり，その場合には余りを出すことを指導する」。13枚のカードを4枚ずつ配る／4人に分ける場面で、「余りの大きさは除数よりも小さくならなければならないことなどについて理解できるようにする」。確かめ（p.149）：商と除数の積が被除数に一致するかを調べて確かめる。この学習は余りのある除法でも活用する。余りの処理（p.149）：「商をそのまま答えとできない場合があり，日常生活の場面に即してより適切な答えを考える必要がある」。数学的活動の例（p.174）：「38人の子供が座れるよう４人がけの長椅子を用意する。何台用意すればよいか」。9余り2を図で確かめ、商に1を加えて10台とする。",
+    "sources": [
+      "mext_kaisetsu",
+      "yamanashi_plan",
+      "hiroshima_plan"
+    ],
+    "note": "「（被除数）＝（除数）×（商）＋（余り）」の式の形は、解説では第4学年で指導する内容（p.188〜189）。3年では「30÷4＝7あまり2」と表し、商×除数で確かめる。ゲームの確かめの型（わる数×答え＋あまり）は4年の先取りにあたる。",
+    "game_match": "解説の長椅子の例は、g3_divr の型3（長いす・切り上げ）と同じ場面。",
+    "quote": "除法には割り切れない場合があり，その場合には余りを出すことを指導する。…余りの大きさは除数よりも小さくならなければならないことなどについて理解できるようにする。（p.147）"
+  },
+  "history": [
+    {
+      "id": "h_egypt",
+      "era": "紀元前1550年ごろ（写本。もとの本はさらに古い）",
+      "place": "古代エジプト",
+      "entity": "rhind",
+      "title": "リンド・パピルスの「倍にしていく」わり算",
+      "detail": "わる数を2倍・4倍・8倍…にした表を作り、足すとわられる数になる組み合わせを探す。1495÷65なら 16+4+2+1=23。割り切れない1500÷65では「23と1/13」と分数で答える。問題1〜6は、パン1・2・6・7・8・9こを10人で分ける問題（はじめから分数になる）。書写した書記アフメスは冒頭で、この本を「すべてのものごと、なぞ、ひみつを知るための正しい計算」と書いている。",
+      "quote": "To divide 1500 by 65 … 1500 divided by 65 is 23 and 5/65 = 1/13 remaining.（MacTutor）",
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "wakeru",
+        "kuraberu"
+      ],
+      "sources": [
+        "mactutor_papyri",
+        "wiki_rhind"
+      ]
+    },
+    {
+      "id": "h_euclid",
+      "era": "紀元前300年ごろ",
+      "place": "古代ギリシャ",
+      "entity": null,
+      "title": "ユークリッド『原論』第7巻 命題2（ユークリッドの互除法）",
+      "detail": "大きい数から小さい数を引けるだけ引き、その残り（あまり）で前の数を引けるだけ引く…をくり返すと、2つの数の最大公約数が求まる。例：3009と884 → あまり357, 170, 17 → 17。「引けるだけ引いた残り」は、わり算のあまりと同じ。",
+      "quote": "repeatedly subtract 884 from 3009 until the remainder is less than 884 … divide 884 into 3009; you'll get the same remainder.（Joyce）",
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "kimari"
+      ],
+      "sources": [
+        "joyce_euclid_vii2"
+      ]
+    },
+    {
+      "id": "h_sunzi",
+      "era": "5世紀ごろが有力（紀元前50年以降〜5世紀まで諸説あり、著者不明）",
+      "place": "中国",
+      "entity": "sunzi",
+      "title": "『孫子算経』下巻 第26題「物不知数」",
+      "detail": "3つずつ数えると2あまり、5つずつだと3あまり、7つずつだと2あまる数を問い、答えを23とする。術文は140・63・30を置いて足し、210を引く手順だけを書く。のちに「中国の剰余定理」と呼ばれる考えの源。兵法書『孫子』の作者とは別人。 成立年代は、紀元前50年より前ではありえない（戴震）とする説から3世紀説・1世紀説まであり、Wang Ling の考証による400〜460年ごろが最も有力とされる。本は古い資料を集めて編まれた可能性もある。",
+      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
+      "kid": "1500年 いじょう 前の 中国の 本に、「あまり」を 手がかりに 数を 当てる なぞなぞが のって いるよ。",
+      "confidence": "high",
+      "concepts": [
+        "asobi"
+      ],
+      "sources": [
+        "yawnoc_suntzu",
+        "mactutor_sunzi",
+        "ndl_crt"
+      ]
+    },
+    {
+      "id": "h_warizansho",
+      "era": "1622年（元和8年）",
+      "place": "日本",
+      "entity": "warizansho",
+      "title": "毛利重能『割算書』と割り声（割り算九九）",
+      "detail": "著者名の分かる和算書として現存最古とされ、二一天作五（二一添作五）などの割り声を紹介する。二一天作五は「10を2で割ると5で余りなし」の割り算九九。割り算九九は江戸時代に広く知られ、近松門左衛門『心中天網島』では、治兵衛が昼寝をごまかそうと算盤片手に「二一天作の五…」と唱えて計算のふりをする。",
+      "quote": "元和8年(1622)刊行した「割算書」は,著者名がわかる和算書としては現存最古…二一添作五などの割り声を紹介している。",
+      "story": {
+        "basis": "source",
+        "who": "江戸時代の人びと",
+        "did": "割り算の九九は江戸時代には広く知られていた（『心中天網島』にも、算盤を手に割り声を唱える場面がある）。",
+        "kid": "えど時代の 人は、わり算の 九九を となえて、そろばんで わり算を したんだって。"
+      },
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "dougu",
+        "kotoba"
+      ],
+      "sources": [
+        "ndl_crd_warizan",
+        "soroban_timeline"
+      ],
+      "note": "1572年ごろ割り算九九がそろばんとともに伝わった、という点は日本珠算連盟の年表（抜粋）だけで確認。"
+    },
+    {
+      "id": "h_jinkoki",
+      "era": "1627年（寛永4年）初版、その後も版を重ねる",
+      "place": "日本",
+      "entity": "jinkoki",
+      "title": "吉田光由『塵劫記』と「百五減」",
+      "detail": "京都の豪商・角倉一族出身の吉田光由（1598-1673）による、そろばんのマニュアル。四則演算、田畑の面積、測量に加え、継子立てやねずみ算などの数学遊戯も収め、好評を博した。『新編塵劫記』には「十三 百五げんといふ事」の項がある。国立国会図書館の解説によれば、『塵劫記』には「3で割ると2余り、5で割ると1余り、7で割ると2余る数は何か」という問題がある（孫子算経の数字を少し変えたもの）。解き方は、あまりに70・21・15をかけて足し、105を引けるだけ引く。和算ではこれを百五減算と呼ぶ。関孝和は『括要算法』でこの種の解法を「翦管術」と呼んだ。",
+      "quote": "吉田光由『塵劫記』には「ある数を3で割ると2余り、5で割ると1余り、7で割ると2余るという。その数は何か」と、数字を少し変えた問題が出ています。（NDL）",
+      "story": {
+        "basis": "source",
+        "who": "吉田光由（よしだ みつよし）",
+        "did": "計算のしかたに、ねずみ算や数のあそびも入れた本を作り、たくさんの人に読まれた。",
+        "kid": "よしだ みつよし さんは、そろばんの 計算の ほかに、ねずみ算や 数の あそびも 入れた 本を 作ったよ。えど時代の 大人気の 本に なったんだ。"
+      },
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "asobi",
+        "dougu"
+      ],
+      "sources": [
+        "ndl_crt",
+        "ndl_wasan1",
+        "kokyuroku_1583"
+      ]
+    },
+    {
+      "id": "h_obelus",
+      "era": "1659年",
+      "place": "スイス（チューリッヒ）",
+      "entity": "rahn",
+      "title": "記号「÷」の登場：ラーン『Teutsche Algebra』",
+      "detail": "わり算に÷を使った最初の本とされる。ラーンは、ラテン語やフランス語でしか読めなかった新しい代数をドイツ語で書くと約束してこの本を作った。÷は、ラーンに教えていたジョン・ペルが使っていた記号かもしれず、どちらの考案かは決めがたい。それ以前、同じ記号はひき算に使われていた。今もわり算に使う国と使わない国があり、国際規格ISO 80000-2はわり算に÷を使わないよう勧めている。",
+      "quote": "the first to use the symbol ÷ for division in Teutsche Algebra, a symbol which Pell had probably used（MacTutor）",
+      "story": {
+        "basis": "source",
+        "who": "ヨハン・ラーン（スイス）",
+        "did": "自分の国のことば（ドイツ語）で、新しい算数（代数）の本を書いた。",
+        "kid": "スイスの ラーンさんは、じぶんの 国の ことばで 算数の 本を 書いたよ。その 本に「÷」が 出て くるんだ。"
+      },
+      "kid": "",
+      "confidence": "mid",
+      "concepts": [
+        "kotoba"
+      ],
+      "sources": [
+        "mactutor_rahn",
+        "wiki_division_sign"
+      ],
+      "note": "考案者がラーンかペルかは未確定。どの国で÷をわり算に使うかの一覧は未確認なので、「英語圏」などと言い切らない。"
+    }
+  ],
+  "reserve": [
+    {
+      "id": "r_ahmes",
+      "fact": "リンド・パピルスの書記アフメスは、冒頭でこの本を「すべてのものごと、なぞ、ひみつを知るための正しい計算」と書いている。最初の問題はパン1・2・6・7・8・9こを10人で分ける問題。",
+      "kid": "3000年 いじょう 前の エジプトの 算数の 本は、「ひみつを 知る ための 計算」と いう ことばで はじまるんだ。",
+      "kid_ok": true,
+      "concepts": [
+        "wakeru"
+      ],
+      "sources": [
+        "wiki_rhind"
+      ]
+    },
+    {
+      "id": "r_obelus",
+      "fact": "「÷」をわり算に使わない国もあり、国際規格ISO 80000-2はわり算に÷を使わないよう勧めている。北欧では似た形の記号をマイナスの意味に使うこともある。",
+      "kid": "「÷」は、どこの 国でも つかう わけじゃ ないんだ。「/」で わり算を 書く ことも あるよ。",
+      "kid_ok": true,
+      "concepts": [
+        "kotoba"
+      ],
+      "sources": [
+        "wiki_division_sign"
+      ]
+    },
+    {
+      "id": "r_bus",
+      "fact": "1980年代はじめの米国の全国調査（NAEP）で、13歳に「36人乗りの軍のバスで1128人を運ぶには何台？」と聞いた。70%が計算は正しくできたが、最も多い答えは「31あまり12台」（29%）だった。正しい32台は18%とも23%ともされる（資料によって31台との値が入れかわっている）。",
+      "kid": "",
+      "kid_ok": false,
+      "concepts": [
+        "tashikame"
+      ],
+      "sources": [
+        "mahajan_freakonomics",
+        "benezet_rote",
+        "wiggins_2012",
+        "carpenter_1983"
+      ],
+      "note": "子どもには、しまるの まちがいを直すゲーム案（game_ideas.hooks）として使う。"
+    },
+    {
+      "id": "r_internet",
+      "fact": "百五減と同じしくみ（中国の剰余定理）や、大きな数のあまりの計算は、インターネットの暗号やコンピュータの計算に使われている。",
+      "kid": "",
+      "kid_ok": false,
+      "concepts": [
+        "angou"
+      ],
+      "sources": [
+        "ccn_terakoya"
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "id": "u01",
+      "scene": "人を乗せる・すわらせる",
+      "example": "35人が 1台6人の 車に のる → 35÷6=5あまり5 → 6台",
+      "kid": "あまった 5人も のれるように、車は もう1台 いるね。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u02",
+      "scene": "箱・ふくろに全部しまう",
+      "example": "クッキー 22まいを 4まいずつ ふくろへ → 6ふくろ",
+      "kid": "のこりの 2まいにも ふくろが いるよ。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u03",
+      "scene": "毎日少しずつ進める",
+      "example": "50ページの本を 1日8ページ → 7日で読みおわる",
+      "kid": "さいごの 2ページの 日も 1日 と 数えるね。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u04",
+      "scene": "植物のたねをまく（3年理科）",
+      "example": "たね 14こを 1つの はちに 3こずつ → はちは 5こ",
+      "kid": "あまった 2つぶの ための はちも いるね。",
+      "concepts": [
+        "matomari",
+        "ikimono"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u05",
+      "scene": "決まった数そろって1つになる",
+      "example": "たまご 20こを 6こ入りパックへ → いっぱいのパックは 3つ",
+      "kid": "のこりの 2こでは パックが いっぱいに ならないね。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u06",
+      "scene": "長さを切り分ける",
+      "example": "30cmの リボンから 7cmの リボン → 4本（2cm あまる）",
+      "kid": "2cmでは 7cmの リボンは 作れないね。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u07",
+      "scene": "お金で買える数",
+      "example": "100円で 1こ30円の ガム → 3こ買えて 10円のこる",
+      "kid": "10円では もう1こは 買えないね。",
+      "concepts": [
+        "matomari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u08",
+      "scene": "曜日",
+      "example": "きょうが 月曜なら 17日後は？ 17÷7=2あまり3 → 木曜",
+      "kid": "7日ごとに 同じ よう日に もどるから、あまりの 3日だけ すすめれば いいね。",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u09",
+      "scene": "時計",
+      "example": "いま 10時。15時間後は？（12時間時計）15÷12=1あまり3 → 1時",
+      "kid": "時計の はりは 12で ひとまわり。あまりの 3時間 すすめよう。",
+      "concepts": [
+        "meguru"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u10",
+      "scene": "くり返しの模様・順番",
+      "example": "赤・青・黄・赤・青・黄…の 20番目は？ 20÷3=6あまり2 → 青",
+      "kid": "3こで 1セット。あまりが 2なら セットの 2番目の 色だよ。",
+      "concepts": [
+        "meguru"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u11",
+      "scene": "順番まわり・当番",
+      "example": "5人で 日直を まわす。23日目は 何番目の人？ 23÷5=4あまり3 → 3番目",
+      "kid": "",
+      "concepts": [
+        "meguru"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u12",
+      "scene": "お菓子を同じ数ずつ分ける",
+      "example": "あめ 17こを 5人で → 1人3こ、2こ あまる。あまりを どうする？（じゃんけん・半分にできる物なら分ける・次の日に）",
+      "kid": "あまりの 2こ、みんなが なっとく する 分け方を 考えよう。",
+      "concepts": [
+        "wakeru",
+        "tabemono"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u13",
+      "scene": "チーム分け",
+      "example": "26人を 4チームに → 6人のチームが 4つで 2人 あまる → 7人のチームが 2つ できる",
+      "kid": "あまった 2人は どこかの チームに 入れて あげよう。",
+      "concepts": [
+        "wakeru"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "kid"
+    },
+    {
+      "id": "u14",
+      "scene": "本のISBN・商品バーコードのチェックディジット",
+      "example": "ISBN-13とJAN(EAN-13)は、12けたに1と3を交互にかけて足し、10でわったあまりから最後の1けたを決める。ISBN-10は11でわったあまり（10ならX）。読み間違いを見つけるしくみ。",
+      "kid": "",
+      "concepts": [
+        "angou"
+      ],
+      "basis": "source",
+      "sources": [
+        "wiki_check_digit",
+        "mathworld_isbn"
+      ],
+      "audience": "adult"
+    },
+    {
+      "id": "u15",
+      "scene": "カレンダー計算",
+      "example": "1年365日=52週と1日なので、同じ日付の曜日は翌年1つ進む（うるう年をはさむと2つ）。",
+      "kid": "たんじょう日の よう日は、つぎの 年に たいてい 1つ ずれるよ。",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "adult"
+    },
+    {
+      "id": "u16",
+      "scene": "コンピュータ",
+      "example": "多くのプログラミング言語の % 演算（あまり）。偶数・奇数の判定、くり返し、配列をぐるぐる使う処理。",
+      "kid": "",
+      "concepts": [
+        "kimari"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "audience": "adult"
+    },
+    {
+      "id": "u17",
+      "scene": "暗号",
+      "example": "シーザー暗号は文字をアルファベット26文字の中でずらす（26でわったあまり）。中国の剰余定理や大きな数のあまりの計算は、現代の暗号やコンピュータの計算にも使われる。",
+      "kid": "",
+      "concepts": [
+        "angou"
+      ],
+      "basis": "source",
+      "sources": [
+        "ccn_terakoya"
+      ],
+      "audience": "adult"
+    }
+  ],
+  "links_math": [
+    {
+      "id": "l01",
+      "skill": "g2_kuku",
+      "grade": 2,
+      "topic": "九九",
+      "relation": "prereq",
+      "how": "商の見当を「わる数の段で、わられる数をこえない一番大きい答え」として九九から探す。九九があやふやだと、ここでつまずく。",
+      "kid": "わり算の 答えは 九九の 中に かくれて いるよ。",
+      "concepts": [
+        "matomari"
+      ]
+    },
+    {
+      "id": "l02",
+      "skill": "g3_div",
+      "grade": 3,
+      "topic": "わり算（割り切れる）",
+      "relation": "prereq",
+      "how": "等分除（分ける）と包含除（何こ分）の2つの意味。あまりのある場合も同じ2つの場面がある。",
+      "kid": "",
+      "concepts": [
+        "matomari"
+      ]
+    },
+    {
+      "id": "l03",
+      "skill": "g1_sub10",
+      "grade": 1,
+      "topic": "くり下がりのひき算",
+      "relation": "prereq",
+      "how": "あまりを出す「わられる数 − わる数×商」で使う。",
+      "kid": "",
+      "concepts": []
+    },
+    {
+      "id": "l04",
+      "skill": "g3_time",
+      "grade": 3,
+      "topic": "時こくと時間",
+      "relation": "same_structure",
+      "how": "60分=1時間、7日=1週間などの単位の換算は、あまりのあるわり算と同じ構造（100分=1時間40分）。",
+      "kid": "100分は 60分で わると 1あまり40。だから 1時間40分。",
+      "concepts": [
+        "kaeru",
+        "meguru"
+      ]
+    },
+    {
+      "id": "l05",
+      "skill": "g3_soroban",
+      "grade": 3,
+      "topic": "そろばん",
+      "relation": "story",
+      "how": "江戸時代はそろばんで割り声を唱えてわり算をした（h_warizansho）。いまの3年のそろばんはたし算・ひき算だけ。",
+      "kid": "",
+      "concepts": [
+        "dougu"
+      ]
+    },
+    {
+      "id": "l06",
+      "skill": "g3_word",
+      "grade": 3,
+      "topic": "文しょう題",
+      "relation": "extends",
+      "how": "あまりを切り上げるか切り捨てるかを場面から決める。",
+      "kid": "",
+      "concepts": [
+        "tashikame"
+      ]
+    },
+    {
+      "id": "l07",
+      "skill": "g3_society",
+      "grade": 3,
+      "topic": "くらしと算数",
+      "relation": "extends",
+      "how": "曜日・当番・箱づめなど、あまりを生活の判断に使う。",
+      "kid": "",
+      "concepts": [
+        "tashikame"
+      ]
+    },
+    {
+      "id": "l08",
+      "skill": null,
+      "grade": 4,
+      "topic": "わり算の筆算（2・3けた÷1・2けた）",
+      "relation": "extends",
+      "how": "筆算の各段は「たてる・かける・ひく・おろす」。「ひく」で出る数がその段のあまりで、わる数より小さくなければならない。",
+      "kid": "",
+      "concepts": [
+        "tashikame"
+      ]
+    },
+    {
+      "id": "l09",
+      "skill": null,
+      "grade": 4,
+      "topic": "がい数（切り上げ・切り捨て・四捨五入）",
+      "relation": "extends",
+      "how": "3年の「あまりの処理」が、数の丸め方として名前を持つ。",
+      "kid": "",
+      "concepts": []
+    },
+    {
+      "id": "l10",
+      "skill": null,
+      "grade": 4,
+      "topic": "小数÷整数（わり進む・商をがい数で）",
+      "relation": "extends",
+      "how": "あまりを出さずに0をつけてわり進むと、あまりが小数の商になる。",
+      "kid": "",
+      "concepts": []
+    },
+    {
+      "id": "l11",
+      "skill": null,
+      "grade": 5,
+      "topic": "偶数・奇数、倍数・約数、公倍数・公約数",
+      "relation": "extends",
+      "how": "偶数＝2でわったあまりが0、奇数＝あまり1。約数は「わりきれる＝あまり0」。互除法（歴史の項目）で公約数が求まる。",
+      "kid": "2で わって あまりが 0なら ぐうすう、1なら きすう。",
+      "concepts": [
+        "nakama"
+      ]
+    },
+    {
+      "id": "l12",
+      "skill": null,
+      "grade": 5,
+      "topic": "わり算と分数（a÷b=a/b）",
+      "relation": "extends",
+      "how": "あまりを分数で表すと、商は帯分数になる（17÷5=3と2/5）。古代エジプトのやり方に近い。",
+      "kid": "",
+      "concepts": []
+    },
+    {
+      "id": "l13",
+      "skill": null,
+      "grade": 7,
+      "topic": "中学 数学：文字式と整数の性質",
+      "relation": "extends",
+      "how": "「わられる数＝わる数×商＋あまり（0≦あまり<わる数）」を n=3q+r のように文字で書き、整数をあまりでなかま分けして性質を説明する。",
+      "kid": "",
+      "concepts": [
+        "nakama"
+      ]
+    },
+    {
+      "id": "l14",
+      "skill": null,
+      "grade": 10,
+      "topic": "高校 数学A：整数の性質（除法の原理、合同式、ユークリッドの互除法）",
+      "relation": "extends",
+      "how": "あまりで整数を分類する考えが「合同式」になる。孫子算経の問題は中国の剰余定理として扱われる。",
+      "kid": "",
+      "concepts": [
+        "meguru",
+        "asobi"
+      ]
+    }
+  ],
+  "links_subjects": [
+    {
+      "subject": "rika",
+      "skill": "r_pgrow",
+      "topic": "植物の育ち方：たねまき",
+      "how": "はちや花だんに何こずつまくか。たりない分もまく場所が要る（切り上げ）。",
+      "strength": "school",
+      "kid": "たねを 3こずつ まくと、はちは いくつ いる？",
+      "concepts": [
+        "matomari",
+        "ikimono"
+      ],
+      "id": "s01",
+      "sources": []
+    },
+    {
+      "subject": "rika",
+      "skill": "r_cycle",
+      "topic": "こん虫の育ち方：かんさつ日記",
+      "how": "かんさつの日数を「何週間と何日」で表す（7でわる）。",
+      "strength": "school",
+      "kid": "かんさつ 23日め。3しゅうかんと 2日だね。",
+      "concepts": [
+        "kaeru",
+        "ikimono"
+      ],
+      "id": "s02",
+      "sources": []
+    },
+    {
+      "subject": "rika",
+      "skill": "r_insect",
+      "topic": "こん虫の体：あしは6本",
+      "how": "あしの数から虫の数を求める。あまりが出たら「数えまちがいかも」と気づく（あまりの意味を考えるきっかけ）。",
+      "strength": "school",
+      "kid": "あしが 26本。6本ずつ だと 2本 あまる…？ どこかで 数えまちがえたかも。",
+      "concepts": [
+        "tashikame",
+        "ikimono"
+      ],
+      "id": "s03",
+      "sources": []
+    },
+    {
+      "subject": "shakai",
+      "skill": null,
+      "topic": "こよみ・曜日・えと",
+      "how": "曜日は7、干支は12でひとまわり。「何年後のえとは？」は12でわったあまり。3年社会の内容ではないが、くらしで自然に出会う。",
+      "strength": "life",
+      "kid": "えとは 12年で ひとまわり。13年後は 1つ すすんだ えとだよ。",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "id": "s04",
+      "sources": []
+    },
+    {
+      "subject": "shakai",
+      "skill": null,
+      "topic": "むかしのくらし・そろばん・寺子屋",
+      "how": "『塵劫記』は江戸時代に広く読まれた算術書。数あての遊びは授業のつかみになる。",
+      "strength": "life",
+      "kid": "",
+      "concepts": [
+        "dougu",
+        "asobi"
+      ],
+      "sources": [
+        "ndl_wasan1"
+      ],
+      "id": "s05"
+    },
+    {
+      "subject": "ongaku",
+      "skill": null,
+      "topic": "拍子と小節",
+      "how": "4拍子で14拍なら 14÷4=3あまり2 → 3小節と2拍。",
+      "strength": "school",
+      "kid": "4びょうしで 14はく。3しょうせつと 2はく だね。",
+      "concepts": [
+        "matomari"
+      ],
+      "id": "s06",
+      "sources": []
+    },
+    {
+      "subject": "taiiku",
+      "skill": null,
+      "topic": "チーム分け・ならび方",
+      "how": "何人ずつ何列、あまりの人をどう入れるか。",
+      "strength": "life",
+      "kid": "",
+      "concepts": [
+        "wakeru"
+      ],
+      "id": "s07",
+      "sources": []
+    },
+    {
+      "subject": "seikatsu",
+      "skill": null,
+      "topic": "家のお手伝い・買い物",
+      "how": "おやつの分け方、袋づめ、おつり。",
+      "strength": "life",
+      "kid": "",
+      "concepts": [
+        "wakeru",
+        "tabemono"
+      ],
+      "id": "s08",
+      "sources": []
+    },
+    {
+      "subject": "kokugo",
+      "skill": null,
+      "topic": "ことば「ずつ」「あまる」「たりない」",
+      "how": "「ずつ」はかけ算（3こずつ4人に）にもわり算にも出る。ことばだけで式を決めず、場面を思いうかべる。「あまる」と「たりない」の区別が、切り上げ・切り捨ての判断を助ける。",
+      "strength": "school",
+      "kid": "「ずつ」が 出て きたら、かけ算かな？ わり算かな？ ばめんを 思いうかべて みよう。",
+      "concepts": [
+        "tashikame",
+        "kotoba"
+      ],
+      "id": "s09",
+      "sources": []
+    }
+  ],
+  "misconceptions": [
+    {
+      "name": "あまりの意味を考えずに答える（「31あまり12台」）",
+      "detail": "1980年代はじめの米国NAEP（第3回数学、1983年報告）で、13歳に「軍のバスは1台36人乗り。兵士1128人を運ぶには何台必要か」と聞いた。70%は計算を正しくしたが、最も多い答えは「31あまり12」（29%）。正答32は18%とも23%ともされる（資料によって31との値が入れかわる）。中国とアメリカの児童・生徒を比べた研究（Cai & Silver 1995）でも、正しく解釈できたのは両国とも4人に1人ほどだったと引用されている（孫引き。原論文の数値・学年は未確認）。",
+      "example_wrong": "31あまり12（台）／31台",
+      "fix": "答えを出したあとに「その答えで、ほんとうに みんな 乗れる？」と場面に戻る問いを入れる。",
+      "sources": [
+        "mahajan_freakonomics",
+        "benezet_rote",
+        "wiggins_2012",
+        "carpenter_1983",
+        "cai_silver_1995",
+        "silver_1993"
+      ],
+      "confidence": "mid",
+      "note": "一次資料（Carpenter et al. 1983）は未読。正答率が18%か23%かは未確定。",
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m01"
+    },
+    {
+      "name": "計算と意味づけが切りはなされている",
+      "detail": "中学生約200人の研究で、失敗の主な原因は計算後に場面に照らした解釈をしないこと、学校の算数と「意味を考えること」を切りはなしていること、と示された。",
+      "example_wrong": "",
+      "fix": "式・答えのあとに「あまりは 何を あらわして いる？」を毎回聞く。",
+      "sources": [
+        "silver_1993",
+        "silver_shapiro_1992"
+      ],
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m02",
+      "confidence": "mid"
+    },
+    {
+      "name": "筆算・手順を覚えたとたん、あまりの解釈が弱くなる",
+      "detail": "わり算を習う前の3年生14人は、図や数えたしなど場面に結びついたやり方でバスの問題をよく解けた（Li & Silver 2000）。トルコの2〜4年生144人の研究でも、わり算の手順を習い始めた3年生以降で、あまりを意味のある形で解釈できなくなる傾向が見られた（Bağdat & Bağdat 2023）。",
+      "example_wrong": "",
+      "fix": "すぐ式に行かず、具体物・図で分ける段階を残す（ゲームの説明アニメで分ける様子を見せるのはこの点で妥当）。",
+      "sources": [
+        "li_silver_2000",
+        "bagdat_2023"
+      ],
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m03",
+      "confidence": "mid"
+    },
+    {
+      "name": "あまりの種類によって難しさが違う",
+      "detail": "研究では、あまりを捨てる・切り上げる・あまりそのものが答え、の各型を比べると、答えが商やあまりにそのまま出る型より、商を調整する型（切り上げ）が難しかった（スペインの中学生）。ドイツの1年生でも同じ型で苦労が見られた。",
+      "example_wrong": "",
+      "fix": "切り上げ型（長いす・ボート）を意識して多めに、くり返し出す。",
+      "sources": [
+        "rodriguez_2009",
+        "wiggelinghoff_2026"
+      ],
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m04",
+      "confidence": "mid"
+    },
+    {
+      "name": "あまりがわる数より大きいまま",
+      "detail": "商を小さく見積もり、あまりがわる数以上になる。解説は「余りの大きさは除数よりも小さくならなければならない」ことの理解を求めている（p.147）。",
+      "example_wrong": "26÷4=5あまり6",
+      "fix": "「あまりで もう1回 われない？」と確かめる。ゲームの traps（g3_divr 既存）と対応。",
+      "sources": [
+        "mext_kaisetsu"
+      ],
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m05",
+      "confidence": "high"
+    },
+    {
+      "name": "たしかめ算をしない／順番をまちがえる",
+      "detail": "わる数×商＋あまり＝わられる数 で確かめる。あまりを足し忘れる、わる数とわられる数を逆にする。",
+      "example_wrong": "4×6=24 で おわり（＋2 を わすれる）",
+      "fix": "確かめの式を空らんで埋める問題（既存の型2）。",
+      "sources": [
+        "mext_kaisetsu",
+        "yamanashi_plan"
+      ],
+      "concepts": [
+        "tashikame"
+      ],
+      "id": "m06",
+      "confidence": "high"
+    }
+  ],
+  "talk": {
+    "dinner": [
+      "「にっちもさっちも」って、もとは そろばんの わり算の ことば なんだって。",
+      "らいねんの たんじょう日、何よう日か 当てて みる？",
+      "おやつが 1こ あまったら、どう 分ける？"
+    ],
+    "faq": [
+      {
+        "q": "あまりは、なんで わる数より 小さいの？",
+        "a": "わる数と同じか大きかったら、まだもう1回分けられるから。たとえば4こずつ配って5こ残ったら、もう1人に配れるね。"
+      },
+      {
+        "q": "あまりって、すてちゃって いいの？",
+        "a": "場面によるよ。たまごのパックなら、あまりではパックがいっぱいにならないから数えない。長いすなら、あまりの人も座るから1台ふやす。曜日なら、あまりそのものが答え。"
+      },
+      {
+        "q": "あまりを 分けちゃ だめなの？",
+        "a": "ケーキなら半分に切れるね。それが4年・5年で習う小数や分数につながるよ。3年では「何こずつで、何こあまるか」を考える。"
+      },
+      {
+        "q": "わり算って だれが 考えたの？",
+        "a": "一人が考えたものではない。物を分けたり数えたりする中で、昔から世界のあちこちで工夫されてきた。3000年以上前のエジプトの本にも、わり算のやり方が書かれている。"
+      }
+    ]
+  },
+  "game_ideas": {
+    "hooks": [
+      "しまるの数あて手品（mini105 → 百五減）。種あかしは、えど時代の本『塵劫記』の話へ。",
+      "しまるの まちがいを直す：「29人が 6人のりの ボートに のる → 4あまり5そう」と答える しまるに、麦さんが「あまりの 5人は？」と教える（バスの問題 r_bus の小型版）。",
+      "なぞなぞ（孫子算経）：島の 貝がらを 3こずつ・5こずつ・7こずつ ならべる（sunzi23）。"
+    ],
+    "nozoki": [
+      "4年 がい数：あまりを 切り上げる・切りすてる に 名前が つく（「切り上げ」「切りすて」）。",
+      "5年 ぐうすう・きすう：2で わった あまりで 数を 2つの なかまに 分ける。",
+      "高校 合同式の入口：曜日を「7で わった あまり」で 数に する。"
+    ],
+    "bridge": [
+      "理科 たねまき（r_pgrow）→ 算数のわざ「あまりの 分も 1つ いる（切り上げ）」",
+      "理科 かんさつ日記（r_cycle）→ わざ「7で わって 何週間と 何日」",
+      "理科 こん虫の あし（r_insect）→ わざ「あまりが 出たら おかしい と 気づく」"
+    ],
+    "why": [
+      "あまりは どうして わる数より 小さいの？ →（正）あまりで もう1回 分けられるから／いつも 1だから／九九に ないから",
+      "曜日は どうして 7で わるの？ →（正）7日で 同じ 曜日に もどるから／1か月が 7週だから／7が すきだから"
+    ],
+    "themes": [
+      "食べもの：おにぎり・クッキー・たこやき（8こ入り）",
+      "生きもの：こん虫の あし6本、たこの あし8本、かえるの たまご",
+      "乗りもの：ボート・ロープウェイ・バス",
+      "島の くらし：貝がらを ふくろへ、つった 魚を はこへ"
+    ]
+  },
+  "sources": [
+    {
+      "key": "mext_kaisetsu",
+      "title": "小学校学習指導要領（平成29年告示）解説 算数編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_004.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "yamanashi_plan",
+      "title": "山梨県 教育課程研究協議会資料 算数（令和7年度）",
+      "author": "山梨県",
+      "year": "2025",
+      "url": "https://www.pref.yamanashi.jp/documents/124499/r7_e_san_1.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "hiroshima_plan",
+      "title": "広島県 学習指導案（余りの切り上げ・切り捨ての判断）",
+      "author": "広島県",
+      "year": "",
+      "url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/557055.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mactutor_papyri",
+      "title": "Mathematics in Egyptian Papyri",
+      "author": "MacTutor History of Mathematics",
+      "year": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "wiki_rhind",
+      "title": "Rhind Mathematical Papyrus",
+      "author": "Wikipedia（Clagett 1999 などを引用）",
+      "year": "",
+      "url": "https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "joyce_euclid_vii2",
+      "title": "Euclid's Elements, Book VII, Proposition 2（解説つき）",
+      "author": "D. E. Joyce（Clark University）",
+      "year": "",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "yawnoc_suntzu",
+      "title": "《孫子算經卷下》第26題（原文と英訳）",
+      "author": "Conway Li (yawnoc)",
+      "year": "",
+      "url": "https://yawnoc.github.io/sun-tzu/iii/26",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "原文の転載と英訳。原典の版本は未確認。"
+    },
+    {
+      "key": "ndl_crd_warizan",
+      "title": "レファレンス協同データベース「割り算九九の表が見たい」",
+      "author": "大阪市立中央図書館（国立国会図書館 レファレンス協同データベース）",
+      "year": "2009（2025更新）",
+      "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000055208&page=ref_view",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "soroban_timeline",
+      "title": "日本珠算連盟 資料（そろばん年表）",
+      "author": "日本珠算連盟",
+      "year": "2025",
+      "url": "https://www.soroban.or.jp/soroban-wp/wp-content/uploads/2025/06/59461d9259021b6c7540639e5c883465.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "ndl_crt",
+      "title": "江戸の数学 第1章 コラム 中国式剰余定理",
+      "author": "国立国会図書館",
+      "year": "",
+      "url": "https://www.ndl.go.jp/math/s1/c2.html",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "ndl_wasan1",
+      "title": "江戸の数学 第1章 江戸時代初期（そろばんと『塵劫記』）",
+      "author": "国立国会図書館",
+      "year": "",
+      "url": "https://www.ndl.go.jp/math/s1/1.html",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "ccn_terakoya",
+      "title": "百五減算｜塵劫記 第8題の解き方と答え",
+      "author": "CCN 寺子屋",
+      "year": "",
+      "url": "https://ccn.jp/terakoya/sansu-08.html",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "kokyuroku_1583",
+      "title": "数理解析研究所講究録 1583（『勘者御伽双紙』の百五減）",
+      "author": "京都大学数理解析研究所",
+      "year": "2008",
+      "url": "https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1583-03.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "wiki_division_sign",
+      "title": "Division sign",
+      "author": "Wikipedia（Cajori 1928 を引用）",
+      "year": "",
+      "url": "https://en.wikipedia.org/wiki/Division_sign",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mactutor_rahn",
+      "title": "Johann Heinrich Rahn (biography)",
+      "author": "MacTutor History of Mathematics",
+      "year": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Rahn/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "wiki_check_digit",
+      "title": "Check digit",
+      "author": "Wikipedia",
+      "year": "",
+      "url": "https://en.wikipedia.org/wiki/Check_digit",
+      "tier": "web",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mathworld_isbn",
+      "title": "ISBN",
+      "author": "Wolfram MathWorld",
+      "year": "",
+      "url": "https://mathworld.wolfram.com/ISBN.html",
+      "tier": "institution",
+      "checked": {
+        "how": "snippet",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mahajan_freakonomics",
+      "title": "Division, Not Long Division（Freakonomics, 2012-08）",
+      "author": "Sanjoy Mahajan",
+      "year": "2012",
+      "url": "https://freakonomics.com/2012/08/division-not-long-division/",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "Carpenter et al. (1983) を出典として挙げ、13歳が対象、31あまり12が29%、31が23%、32が18%とする。"
+    },
+    {
+      "key": "benezet_rote",
+      "title": "Rote Learning（L. P. Benezet 資料集の解説ページ）",
+      "author": "Sanjoy Mahajan 編",
+      "year": "",
+      "url": "https://www.inference.org.uk/sanjoy/benezet/rote.html",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "31あまり12が29%、31が18%、32が23%とする（Freakonomics と 31・32 の値が入れかわっている）。"
+    },
+    {
+      "key": "wiggins_2012",
+      "title": "Thoughtlessness, part 2",
+      "author": "Grant Wiggins（Authentic Education）",
+      "year": "2012",
+      "url": "https://authenticeducation.org/thoughtlessness-part-2/",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "8年生とし、23%正答・29%・18%切り捨てとする。"
+    },
+    {
+      "key": "carpenter_1983",
+      "title": "Results of the Third NAEP Mathematics Assessment: Secondary School",
+      "author": "Carpenter, T. P., Lindquist, M. M., Matthews, W., & Silver, E. A.",
+      "year": "1983",
+      "url": "https://scilit.com/publications/e44b2685bf40df5f8fc63bb71ac5a07a",
+      "tier": "original",
+      "checked": {
+        "how": "none",
+        "date": "2026-12-11"
+      },
+      "note": "Mathematics Teacher 76(9), 652–659。本文未読。"
+    },
+    {
+      "key": "cai_silver_1995",
+      "title": "Solution Processes and Interpretations of Solutions in Solving a Division-with-Remainder Story Problem: Do Chinese and U.S. Students Have Similar Difficulties?",
+      "author": "Cai, J., & Silver, E. A.",
+      "year": "1995",
+      "url": "https://doi.org/10.5951/jresematheduc.26.5.0491",
+      "tier": "original",
+      "checked": {
+        "how": "none",
+        "date": "2026-12-11"
+      },
+      "note": "JRME 26(5)。数値は Bağdat & Bağdat (2023) による引用（孫引き）。Crossref の要旨には数値・学年が出ていない。"
+    },
+    {
+      "key": "silver_1993",
+      "title": "Sense Making and the Solution of Division Problems Involving Remainders",
+      "author": "Silver, E. A., Shapiro, L. J., & Deutsch, A.",
+      "year": "1993",
+      "url": "https://doi.org/10.5951/jresematheduc.24.2.0117",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "li_silver_2000",
+      "title": "Can younger students succeed where older students fail? An examination of third graders' solutions of a division-with-remainder (DWR) problem",
+      "author": "Li, Y., & Silver, E. A.",
+      "year": "2000",
+      "url": "https://doi.org/10.1016/s0732-3123(00)00046-8",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "bagdat_2023",
+      "title": "Should I Learn Division Algorithm?: An Investigation of Elementary Students' Solution Strategies on Division with Remainder (DWR) Problems",
+      "author": "Bağdat, O., & Bağdat, A.",
+      "year": "2023",
+      "url": "https://doi.org/10.59409/ojer.1373059",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "rodriguez_2009",
+      "title": "How do secondary students approach different types of division with remainder situations? Some evidence from Spain",
+      "author": "Rodríguez, P., Lago, M. O., et al.",
+      "year": "2009",
+      "url": "https://doi.org/10.1007/bf03178766",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "wiggelinghoff_2026",
+      "title": "\"I Could Cut Them in Half\": An Interview Study on First Graders Solving Different Types of Division with Remainder Problems",
+      "author": "Wiggelinghoff, L., & Peter-Koop, A.",
+      "year": "2026",
+      "url": "https://doi.org/10.1007/978-3-032-16065-2_17",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "wiki_collatz",
+      "title": "Collatz conjecture",
+      "author": "Wikipedia（Barina 2025 などを引用）",
+      "year": "",
+      "url": "https://en.wikipedia.org/wiki/Collatz_conjecture",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "未解決問題。2^71 までコンピュータで確かめられている。"
+    },
+    {
+      "key": "silver_shapiro_1992",
+      "title": "Examinations of Situation-Based Reasoning and Sense-Making in Students' Interpretations of Solutions to a Mathematics Story Problem",
+      "author": "Silver, E. A., & Shapiro, L. J.",
+      "year": "1992",
+      "url": "https://doi.org/10.1007/978-3-642-58142-7_8",
+      "tier": "original",
+      "checked": {
+        "how": "abstract",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mactutor_sunzi",
+      "title": "Sun Zi (biography)",
+      "author": "MacTutor History of Mathematics",
+      "year": "",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Sun_Zi/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      },
+      "note": "成立年代の諸説（戴震：前50年より前ではない、Wylie：3世紀、Dickson：1世紀、Wang Ling：400〜460年ごろが最も説得的）。"
+    }
+  ]
+}
