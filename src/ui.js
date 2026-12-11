@@ -265,6 +265,10 @@ function zukan(){closeLayers();const n=ISL.filter(i=>S.items['t_'+i.id]).length;
   $('#bk').onclick=home;
   document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const i=ISLM[b.dataset.z];sheet(`<div class="trbig">${i.tr[0]}</div><h3 class="sh3" style="text-align:center">${i.tr[1]}</h3><p class="note" style="text-align:center">${i.name}の たからもの。<br>${i.tr[2]}</p><button class="btn" id="shx">とじる</button>`);$('#shx').onclick=closeLayers})}
 /* ---------- きろく ---------- */
+/* ページの中で たしかめる（claude.ai の中では confirm() が止められているため） */
+function askIn(el,msg,okLabel,onOk){if(!el)return;el.innerHTML=`<div class="card askin" style="margin-top:8px"><p class="note" style="font-weight:700"></p><div class="row2"><button class="btn" data-ask="no">やめる</button><button class="btn main" data-ask="ok"></button></div></div>`;
+  el.querySelector('p').textContent=msg;const ok=el.querySelector('[data-ask=ok]');ok.textContent=okLabel;
+  el.querySelector('[data-ask=no]').onclick=()=>{el.innerHTML=''};ok.onclick=()=>{el.innerHTML='';onOk()};ok.scrollIntoView({block:'nearest'})}
 function recView(){closeLayers();
   const f=focusMap();
   const chains=SK.filter(k=>status(k.id)==='weak').map(k=>{const pre=Object.keys(f).filter(p=>f[p].because===k.id);
@@ -317,20 +321,20 @@ function recView(){closeLayers();
       <div class="row2"><label class="fld">高さ<input id="gp" type="number" step="1" min="-20" max="20" value="${g.pitch==null?6:g.pitch}"></label><label class="fld">はやさ<input id="gr" type="number" step=".05" min=".5" max="2" value="${g.rate||1.05}"></label></div>
       <div class="row2"><button class="btn" id="gsave">保存して 試す</button><button class="btn" id="gclr">キーを 消す</button></div><p class="note" id="gmsg"></p></details>
     <button class="btn" id="vtest" style="margin-top:10px">🔊 しまるの声を 聞く</button></div>
-  <button class="btn" id="reset" style="margin-top:14px;font-size:1rem">記録をぜんぶ消す</button>`;
+  <button class="btn" id="reset" style="margin-top:14px;font-size:1rem">記録をぜんぶ消す</button><div id="rsmsg"></div>`;
   $('#bk').onclick=home;
   $('#vtest').onclick=()=>{unlockAudio();speak('hi2')};
   $('#exp').onclick=()=>{const c=exportCode();$('#bkarea').innerHTML=`<p class="note">この文字を コピーして、メモやメールなど 消えない所に 保存してください。</p><textarea class="code" id="bkc" readonly>${c}</textarea><button class="btn" id="cp">コピーする</button>`;
     const ta=$('#bkc');ta.focus();ta.select();$('#cp').onclick=()=>{ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){}
       if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('#cp').textContent='コピーしました'}).catch(()=>{$('#cp').textContent=done?'コピーしました':'うまく コピーできません。文字を 長おしして コピーしてください'});else $('#cp').textContent=done?'コピーしました':'文字を 長おしして コピーしてください'}};
-  $('#imp').onclick=()=>{$('#bkarea').innerHTML=`<p class="note">書き出した文字を はりつけてください。いまの記録は 上書きされます。</p><textarea class="code" id="bki" placeholder="SHIMARU1:…"></textarea><button class="btn main" id="doimp">読み込む</button><p class="note" id="imsg"></p>`;
-    $('#doimp').onclick=()=>{const r=importCode($('#bki').value);if(!r.ok){$('#imsg').textContent=r.msg;return}
-      if(!confirm(`星 ${r.data.stars}こ の記録を 読み込みます。いまの記録は 上書きされます。よろしいですか？`))return;S=r.data;save();home()}};
+  $('#imp').onclick=()=>{$('#bkarea').innerHTML=`<p class="note">書き出した文字を はりつけてください。いまの記録は 上書きされます。</p><textarea class="code" id="bki" placeholder="SHIMARU1:…"></textarea><button class="btn main" id="doimp">読み込む</button><p class="note" id="imsg"></p><div id="imask"></div>`;
+    $('#doimp').onclick=()=>{const r=importCode($('#bki').value);if(!r.ok){$('#imsg').textContent=r.msg;return}$('#imsg').textContent='';
+      askIn($('#imask'),`星 ${r.data.stars}こ の記録を 読み込みます。いまの記録は 上書きされます。よろしいですか？`,'読み込む',()=>{S=r.data;save();home()})}};
   $('#gsave').onclick=async()=>{const k=$('#gk').value.trim();if(!k){$('#gmsg').textContent='キーを 入れてください。';return}
     setGcfg({key:k,voice:$('#gv').value.trim()||'ja-JP-Neural2-B',pitch:Number($('#gp').value),rate:Number($('#gr').value)||1.05});G_FAIL=false;G_CACHE.clear();$('#gmsg').textContent='ためしています…';
     try{await gSynth('やっほー、ぼく しまる！');$('#gmsg').textContent='つながりました。';unlockAudio();speak('やっほー、ぼく しまる！')}catch(e){$('#gmsg').textContent='つながりませんでした（'+(e&&e.message||'通信できません')+'）。端末の声を 使います。'}};
   $('#gclr').onclick=()=>{setGcfg(null);G_FAIL=false;recView()};
-  $('#reset').onclick=()=>{if(confirm('星・しまる・島・きせかえ・記録を ぜんぶ消します。よろしいですか？（先に バックアップを とることを おすすめします）')){S=fill(blank());S.v=4;save();home()}};
+  $('#reset').onclick=()=>{askIn($('#rsmsg'),'星・しまる・島・きせかえ・記録を ぜんぶ消します。よろしいですか？（先に バックアップを とることを おすすめします）','ぜんぶ消す',()=>{S=fill(blank());S.v=4;save();home()})};
 }
 if(typeof document!=='undefined')document.addEventListener('keydown',e=>{
   if(PL){if(e.key==='Escape')closeVideo();else if(e.key===' '){e.preventDefault();$('#pvp').click()}else if(e.key==='ArrowRight')$('#pvn').click();else if(e.key==='ArrowLeft')$('#pvb').click();return}
