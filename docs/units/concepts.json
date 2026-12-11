@@ -1,25 +1,102 @@
 {
   "about": "単元をまたいでつなぐタグ。ideas は考え方（固定。足すときは Hajime が決める）、themes は題材。単元の核の考え方は各単元の core に1回だけ書き、項目には核以外を2つまで付ける。どの項目がどのタグを使っているかは tools/check_units.py --write が links.json に書き出す（手で書かない）。ideas のうち hakaru / kuraberu / nakama / kimari / zu は、ゲームの「わざ」（src/bridge.js の WAZA）と同じ id。",
   "ideas": [
-    {"id": "hakaru", "name": "はかる", "kid": "目もりや たんいで、数に する", "waza": true},
-    {"id": "kuraberu", "name": "くらべる", "kid": "そろえてから くらべる", "waza": true},
-    {"id": "nakama", "name": "なかま分け", "kid": "きまりを 決めて、分ける", "waza": true},
-    {"id": "kimari", "name": "きまりを見つける", "kid": "「こうすると こうなる」を 見つける", "waza": true},
-    {"id": "zu", "name": "表や図にする", "kid": "表や 図に して 見る", "waza": true},
-    {"id": "wakeru", "name": "同じに分ける", "kid": "みんな 同じに なるように 分ける"},
-    {"id": "matomari", "name": "まとまりで数える", "kid": "いくつずつの まとまりが いくつ？"},
-    {"id": "amari", "name": "あまり・はんぱ", "kid": "ぴったり いかない とき、のこりを どうする？"},
-    {"id": "tashikame", "name": "たしかめる", "kid": "ほんとうかな？ と もう一ど 見る"},
-    {"id": "meguru", "name": "ぐるっと もどる", "kid": "おなじ ことが また はじまる"},
-    {"id": "kaeru", "name": "たんいを かえる", "kid": "60分で 1時間、7日で 1しゅうかん"}
+    {
+      "id": "hakaru",
+      "name": "はかる",
+      "kid": "目もりや たんいで、数に する",
+      "waza": true
+    },
+    {
+      "id": "kuraberu",
+      "name": "くらべる",
+      "kid": "そろえてから くらべる",
+      "waza": true
+    },
+    {
+      "id": "nakama",
+      "name": "なかま分け",
+      "kid": "きまりを 決めて、分ける",
+      "waza": true
+    },
+    {
+      "id": "kimari",
+      "name": "きまりを見つける",
+      "kid": "「こうすると こうなる」を 見つける",
+      "waza": true
+    },
+    {
+      "id": "zu",
+      "name": "表や図にする",
+      "kid": "表や 図に して 見る",
+      "waza": true
+    },
+    {
+      "id": "wakeru",
+      "name": "同じに分ける",
+      "kid": "みんな 同じに なるように 分ける"
+    },
+    {
+      "id": "matomari",
+      "name": "まとまりで数える",
+      "kid": "いくつずつの まとまりが いくつ？"
+    },
+    {
+      "id": "amari",
+      "name": "あまり・はんぱ",
+      "kid": "ぴったり いかない とき、のこりを どうする？"
+    },
+    {
+      "id": "tashikame",
+      "name": "たしかめる",
+      "kid": "ほんとうかな？ と もう一ど 見る"
+    },
+    {
+      "id": "meguru",
+      "name": "ぐるっと もどる",
+      "kid": "おなじ ことが また はじまる"
+    },
+    {
+      "id": "kaeru",
+      "name": "たんいを かえる",
+      "kid": "60分で 1時間、7日で 1しゅうかん"
+    }
   ],
   "themes": [
-    {"id": "koyomi", "name": "こよみ", "kid": "カレンダー・よう日・えと"},
-    {"id": "dougu", "name": "計算の 道具", "kid": "そろばん・九九・電たく"},
-    {"id": "kotoba", "name": "ことばと 記号", "kid": "ことばの もと、＋や÷"},
-    {"id": "nazo", "name": "なぞなぞ・手品", "kid": "数で あそぶ"},
-    {"id": "angou", "name": "ひみつの 合図", "kid": "まちがいを 見つける 数、あんごう"},
-    {"id": "ikimono", "name": "生きもの", "kid": "虫・植物・どうぶつ"},
-    {"id": "tabemono", "name": "食べもの", "kid": "おやつ・ごはん"}
+    {
+      "id": "koyomi",
+      "name": "こよみ",
+      "kid": "カレンダー・よう日・えと"
+    },
+    {
+      "id": "dougu",
+      "name": "計算の 道具",
+      "kid": "そろばん・九九・電たく"
+    },
+    {
+      "id": "kotoba",
+      "name": "ことばと 記号",
+      "kid": "ことばの もと、＋や÷"
+    },
+    {
+      "id": "asobi",
+      "name": "数あそび・手品",
+      "kid": "数で あそぶ"
+    },
+    {
+      "id": "angou",
+      "name": "ひみつの 合図",
+      "kid": "まちがいを 見つける 数、あんごう"
+    },
+    {
+      "id": "ikimono",
+      "name": "生きもの",
+      "kid": "虫・植物・どうぶつ"
+    },
+    {
+      "id": "tabemono",
+      "name": "食べもの",
+      "kid": "おやつ・ごはん"
+    }
   ]
 }

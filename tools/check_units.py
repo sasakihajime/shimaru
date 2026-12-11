@@ -67,7 +67,8 @@ for u in index.get('units', []):
 
 entities = load(os.path.join(D, 'entities.json')) or {}
 ENT = {e.get('id') for e in entities.get('entities', [])}
-ent_src = {s.get('key') for s in entities.get('sources', [])}
+ent_src_map = {s.get('key'): s for s in entities.get('sources', [])}
+ent_src = set(ent_src_map)
 for e in entities.get('entities', []):
     for k in e.get('sources', []):
         if k not in ent_src:
@@ -97,8 +98,8 @@ def check_kid(name, where, text):
     if bad:
         E(f'{name}: {where} の kid に4年以上の漢字 {"".join(bad)}')
     n = len([s for s in re.split(r'[。！？!?]', text) if s.strip()])
-    if n > 4:
-        W(f'{name}: {where} の kid が {n} 文（3文くらいまで）')
+    if n > 3:
+        W(f'{name}: {where} の kid が {n} 文（3文まで）')
     if len(text) > 20 and ' ' not in text and '　' not in text:
         E(f'{name}: {where} の kid にことばの切れ目の空白がない')
 
@@ -197,7 +198,13 @@ def check_unit(path):
                     E(f'{name}: {where} の basis が {basis}')
                 if basis == 'source' and not ks:
                     E(f'{name}: {where} に出典がない（計算で確かめられるなら basis:"calc"）')
+            if sec in ('cards', 'history') and it.get('basis', 'source') == 'source' and ks and not it.get('quote'):
+                E(f'{name}: {where} に quote（出典の該当箇所）がない')
+            if it.get('quote') and len(it['quote']) > 120:
+                W(f'{name}: {where} の quote が {len(it["quote"])} 字（100字くらいまで）')
             conf = it.get('confidence')
+            if sec in ('history', 'misconceptions') and conf is None:
+                E(f'{name}: {where} に confidence がない')
             if conf is not None:
                 if conf not in ENUM['confidence']:
                     E(f'{name}: {where} の confidence が {conf}')
@@ -255,14 +262,33 @@ def check_unit(path):
     for k in set(src) - used_src:
         W(f'{name}: 出典 {k} がどこからも使われていない')
 
+    # 本文を読んでいない出典だけに頼る項目は、mid 以下で子どもに出さない
+    for sec in SECTIONS:
+        for it in u.get(sec, []):
+            ks = [k for k in it.get('sources', []) if k in src]
+            if ks and all(src[k].get('checked', {}).get('how') != 'fulltext' for k in ks):
+                if it.get('confidence') == 'high':
+                    E(f'{name}: {sec}:{it.get("id")} は本文未読の出典だけなのに high')
+                if sec == 'cards' or it.get('kid'):
+                    E(f'{name}: {sec}:{it.get("id")} は本文未読の出典だけなのに子どもに出している')
+    # 出典の定義が entities.json とずれていないか
+    for k, s in src.items():
+        es = ent_src_map.get(k)
+        if es and es.get('url') != s.get('url'):
+            E(f'{name}: 出典 {k} の url が entities.json と違う')
+    # md が JSON から作りなおされているか
+    mdp = os.path.join(D, f'{uid}.md')
+    if os.path.exists(mdp):
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        import units_md  # noqa: E402
+        with open(mdp, encoding='utf-8') as f:
+            if f.read() != units_md.render(uid):
+                E(f'{name}: {uid}.md が古い（python3 tools/units_md.py {uid}）')
     # done の条件
     if u.get('status') == 'done':
         rv = u.get('reviewed', {})
         if not (rv.get('facts', {}).get('by') and rv.get('kid', {}).get('by')):
             E(f'{name}: done なのに reviewed（facts / kid の点検者）がない')
-        weak = [k for k, s in src.items() if s.get('checked', {}).get('how') not in ('fulltext',)]
-        if weak:
-            E(f'{name}: done なのに本文で確かめていない出典がある：{", ".join(weak)}')
 
     walk_kid(name, '', {k: v for k, v in u.items() if k not in ('sources',)})
 

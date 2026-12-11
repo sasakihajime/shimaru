@@ -1,17 +1,124 @@
 {
   "about": "いくつもの単元に出てくる人・本・物。単元の history は entity で参照する。説明と出典はここに1回だけ書く（検証も1回で済ませる）。sources はこのファイル内の sources の key。",
   "entities": [
-    {"id": "rhind", "name": "リンド・パピルス", "kid_name": "リンド・パピルス", "era": "紀元前1550年ごろの写本", "desc": "古代エジプトの数学の本。書記アフメスが古い本から写した。分数・わり算・面積などの問題を収める。", "sources": ["mactutor_papyri"]},
-    {"id": "sunzi", "name": "『孫子算経』", "kid_name": "そんしさんけい", "era": "4〜5世紀ごろ（諸説あり）", "desc": "中国の算術書。著者不明。下巻26題「物不知数」が中国の剰余定理の源とされる。", "sources": ["yawnoc_suntzu"]},
-    {"id": "warizansho", "name": "毛利重能『割算書』", "kid_name": "わりざんしょ", "era": "1622年", "desc": "著者名の分かる和算書として現存最古。割り声を紹介。", "sources": ["ndl_crd_warizan"]},
-    {"id": "jinkoki", "name": "吉田光由『塵劫記』", "kid_name": "じんこうき", "era": "1627年初版", "desc": "江戸時代に最も普及した算術書。そろばんの四則演算、面積、測量、ねずみ算などの遊戯を収める。", "sources": ["ndl_wasan1"]},
-    {"id": "rahn", "name": "ヨハン・ラーン『Teutsche Algebra』", "kid_name": "ラーン", "era": "1659年", "desc": "スイスの人。ドイツ語の代数書で÷をわり算に使った（ペルの影響の可能性）。", "sources": ["mactutor_rahn"]}
+    {
+      "id": "rhind",
+      "name": "リンド・パピルス",
+      "kid_name": "リンド・パピルス",
+      "era": "紀元前1550年ごろの写本",
+      "desc": "古代エジプトの数学の本。書記アフメスが古い本から写した。分数・わり算・面積などの問題を収める。",
+      "sources": [
+        "mactutor_papyri"
+      ]
+    },
+    {
+      "id": "sunzi",
+      "name": "『孫子算経』",
+      "kid_name": "そんしさんけい",
+      "era": "5世紀ごろが有力（紀元前50年以降〜5世紀まで諸説）",
+      "desc": "中国の算術書。著者不明。下巻26題「物不知数」が中国の剰余定理の源とされる。",
+      "sources": [
+        "yawnoc_suntzu",
+        "mactutor_sunzi"
+      ]
+    },
+    {
+      "id": "warizansho",
+      "name": "毛利重能『割算書』",
+      "kid_name": "わりざんしょ",
+      "era": "1622年",
+      "desc": "著者名の分かる和算書として現存最古。割り声を紹介。",
+      "sources": [
+        "ndl_crd_warizan"
+      ]
+    },
+    {
+      "id": "jinkoki",
+      "name": "吉田光由『塵劫記』",
+      "kid_name": "じんこうき",
+      "era": "1627年初版",
+      "desc": "江戸時代に最も普及した算術書。そろばんの四則演算、面積、測量、ねずみ算などの遊戯を収める。",
+      "sources": [
+        "ndl_wasan1"
+      ]
+    },
+    {
+      "id": "rahn",
+      "name": "ヨハン・ラーン『Teutsche Algebra』",
+      "kid_name": "ラーン",
+      "era": "1659年",
+      "desc": "スイスの人。ドイツ語の代数書で÷をわり算に使った（ペルの影響の可能性）。",
+      "sources": [
+        "mactutor_rahn"
+      ]
+    }
   ],
   "sources": [
-    {"key": "mactutor_papyri", "title": "Mathematics in Egyptian Papyri", "author": "MacTutor", "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/", "tier": "institution", "checked": {"how": "fulltext", "date": "2026-12-11"}},
-    {"key": "yawnoc_suntzu", "title": "《孫子算經卷下》第26題", "author": "Conway Li (yawnoc)", "url": "https://yawnoc.github.io/sun-tzu/iii/26", "tier": "web", "checked": {"how": "fulltext", "date": "2026-12-11"}},
-    {"key": "ndl_crd_warizan", "title": "レファレンス協同データベース「割り算九九の表が見たい」", "author": "大阪市立中央図書館", "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000055208&page=ref_view", "tier": "institution", "checked": {"how": "fulltext", "date": "2026-12-11"}},
-    {"key": "ndl_wasan1", "title": "江戸の数学 第1章 江戸時代初期", "author": "国立国会図書館", "url": "https://www.ndl.go.jp/math/s1/1.html", "tier": "institution", "checked": {"how": "fulltext", "date": "2026-12-11"}},
-    {"key": "mactutor_rahn", "title": "Johann Heinrich Rahn", "author": "MacTutor", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Rahn/", "tier": "institution", "checked": {"how": "fulltext", "date": "2026-12-11"}}
+    {
+      "key": "mactutor_papyri",
+      "title": "Mathematics in Egyptian Papyri",
+      "author": "MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "yawnoc_suntzu",
+      "title": "《孫子算經卷下》第26題",
+      "author": "Conway Li (yawnoc)",
+      "url": "https://yawnoc.github.io/sun-tzu/iii/26",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "ndl_crd_warizan",
+      "title": "レファレンス協同データベース「割り算九九の表が見たい」",
+      "author": "大阪市立中央図書館",
+      "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000055208&page=ref_view",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "ndl_wasan1",
+      "title": "江戸の数学 第1章 江戸時代初期",
+      "author": "国立国会図書館",
+      "url": "https://www.ndl.go.jp/math/s1/1.html",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mactutor_rahn",
+      "title": "Johann Heinrich Rahn",
+      "author": "MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Rahn/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    },
+    {
+      "key": "mactutor_sunzi",
+      "title": "Sun Zi (biography)",
+      "author": "MacTutor",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Sun_Zi/",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-11"
+      }
+    }
   ]
 }

@@ -19,7 +19,7 @@ REL = {'prereq': '前に習う', 'same_structure': '同じしくみ', 'extends':
 STR = {'school': '学校の内容と重なる', 'life': 'くらしで自然'}
 
 
-def build(uid):
+def render(uid):
     with open(os.path.join(D, f'{uid}.json'), encoding='utf-8') as f:
         u = json.load(f)
     src = {s['key']: s for s in u.get('sources', [])}
@@ -77,7 +77,7 @@ def build(uid):
 
     L += ['## くらしでの使い道', '']
     for x in u.get('uses', []):
-        L.append(f'- {x["scene"]}：{x["example"]}{fn(x.get("sources", []))}')
+        L.append(f'- {x["scene"]}{"（大人向け）" if x.get("audience") == "adult" else ""}：{x["example"]}{fn(x.get("sources", []))}')
     L.append('')
 
     L += ['## よくある誤解（研究）', '']
@@ -108,8 +108,12 @@ def build(uid):
         s = src.get(k, {})
         ch = s.get('checked', {})
         L.append(f'[^{i}]: {s.get("author", "")}「{s.get("title", k)}」{s.get("year", "")} {s.get("url", "")}（{HOW.get(ch.get("how"), "")} {ch.get("date", "")}）')
+    return '\n'.join(L).rstrip() + '\n'
+
+
+def build(uid):
     with open(os.path.join(D, f'{uid}.md'), 'w', encoding='utf-8') as f:
-        f.write('\n'.join(L).rstrip() + '\n')
+        f.write(render(uid))
     print(f'wrote docs/units/{uid}.md')
 
 

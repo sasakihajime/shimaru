@@ -9,6 +9,14 @@
       "g3_divr:uses:u14",
       "g3_divr:uses:u17"
     ],
+    "asobi": [
+      "g3_divr:cards:mini105",
+      "g3_divr:cards:sunzi23",
+      "g3_divr:history:h_sunzi",
+      "g3_divr:history:h_jinkoki",
+      "g3_divr:links_math:l14",
+      "g3_divr:links_subjects:s05"
+    ],
     "dougu": [
       "g3_divr:cards:nicchi",
       "g3_divr:history:h_warizansho",
@@ -79,14 +87,6 @@
       "g3_divr:cards:collatz",
       "g3_divr:links_math:l11",
       "g3_divr:links_math:l13"
-    ],
-    "nazo": [
-      "g3_divr:cards:mini105",
-      "g3_divr:cards:sunzi23",
-      "g3_divr:history:h_sunzi",
-      "g3_divr:history:h_jinkoki",
-      "g3_divr:links_math:l14",
-      "g3_divr:links_subjects:s05"
     ],
     "tabemono": [
       "g3_divr:uses:u12",
