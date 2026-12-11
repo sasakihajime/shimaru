@@ -1,0 +1,13 @@
+dist/
+node_modules/
+__pycache__/
+.DS_Store
+# 声づくりの作業ファイル（Mac 側）。APIキー入りの スクリプトは ぜったいに 入れない
+tools/voice/make_shimaru_voice.py
+tools/voice/irodori_shimaru.py
+tools/voice/Irodori-TTS/
+tools/voice/preview*/
+tools/voice/shimaru_voice*/
+*.wav
+*.m4a
+shimaru-voice*.json

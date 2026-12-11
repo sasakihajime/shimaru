@@ -1,0 +1,10 @@
+{
+  "name": "shimaru-shima-meguri",
+  "private": true,
+  "description": "麦さんの学習ゲーム「しまるの島めぐり」（算数1〜3年・理科3年）",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tools/build.py && node tests/check.js 300 && node tests/repeat.js 300",
+    "smoke": "python3 tools/build.py && python3 tests/smoke.py"
+  }
+}
