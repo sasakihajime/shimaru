@@ -7,4 +7,4 @@ python3 tools/build.py    # dist/shimaru.html ができる
 npm test                  # 問題と説明アニメのチェック
 ```
 
-くわしくは [CLAUDE.md](CLAUDE.md)、指導要領との対応は [docs/curriculum.md](docs/curriculum.md)、これからの機能は [docs/roadmap.md](docs/roadmap.md)。
+くわしくは [CLAUDE.md](CLAUDE.md)（Codex 向けのレビュー方針は [AGENTS.md](AGENTS.md)）、指導要領との対応は [docs/curriculum.md](docs/curriculum.md)、これからの機能は [docs/roadmap.md](docs/roadmap.md)。

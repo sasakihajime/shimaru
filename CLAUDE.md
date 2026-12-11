@@ -19,6 +19,10 @@ npm test                      # build + check + repeat
 ```
 変更したら最低 `npm test`。画面やアニメに触れたら `smoke.py` と、playwright のスクリーンショットで目で確かめる。
 
+## Codex との分担
+- PR のレビューは Codex が行う。レビューで見てほしいこと（記録を消さない・キーを入れない・答えの正しさ など）は `AGENTS.md` の「Review guidelines」に書いてある。約束を足したら CLAUDE.md と AGENTS.md の両方を直す。
+- PR を開いたら（Hajime に頼まれたときだけ）、自動レビューが動かない場合は PR に `@codex review` とコメントするとレビューが始まる。Codex の指摘は 自分で確かめてから直す。
+
 ## しくみ（src/ の読みこみ順＝ tools/build.py の JS リスト）
 | ファイル | 中身 |
 |---|---|
