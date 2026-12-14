@@ -98,6 +98,7 @@ function paceCard(){const p=S.pace||'aibou',L=S.paceLog||{};
     <p class="note">しまるは、${NAME}に 教えてもらった ことしか 分かりません。3つの進め方を くらべるための ためしです。いまは「相棒交代型」だけ 動きます（わり算の谷の「あまりのあるわり算」）。</p>
     ${PACES.map(x=>`<label class="paceopt"><input type="radio" name="pace" value="${x.id}" ${p===x.id?'checked':''} ${x.ready?'':'disabled'}><b>${x.name}</b><small>${x.desc}</small></label>`).join('')}
     <div class="tablewrap"><table><tr><th>進め方</th><th>回数</th><th>本人が 解いた</th><th>しまるの番</th><th>教えた</th></tr>${PACES.map(x=>{const r=L[x.id];return r?`<tr><td>${x.name}</td><td>${r.s||0}</td><td>${r.q||0}</td><td>${r.turn||0}</td><td>${r.teach||0}</td></tr>`:''}).join('')||'<tr><td colspan="5">まだ 記録が ありません</td></tr>'}</table></div>
+    <button class="btn" id="abtry" style="margin-top:10px">▶ 「あまりのあるわり算」で ためす<small>8もん。2・4・6問目の 正解のあとに しまるの番</small></button>
     <h4 class="h4s">📒 しまるの ノート（${NAME}が 教えたこと）</h4>
     <ul class="list">${notes.map(o=>`<li>${o.m?'✅':'⬜'} ${SKM[o.sk].name}：${o.n}${o.m?`<br><small>「${esc(o.m.w)}」（${new Date(o.m.t).getMonth()+1}月${new Date(o.m.t).getDate()}日）</small>`:''}</li>`).join('')}</ul></div>`}
-function paceBind(){document.querySelectorAll('input[name=pace]').forEach(r=>r.onchange=()=>{S.pace=r.value;save()})}
+function paceBind(){const t=$('#abtry');if(t)t.onclick=()=>{if(paceOf()!=='aibou'){S.pace='aibou';save()}start('one','g3_divr')};document.querySelectorAll('input[name=pace]').forEach(r=>r.onchange=()=>{S.pace=r.value;save()})}
