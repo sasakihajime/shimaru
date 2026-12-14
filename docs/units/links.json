@@ -52,7 +52,6 @@
       "g3_divr:reserve:calendar7",
       "g3_divr:uses:u08",
       "g3_divr:uses:u15",
-      "g3_divr:links_subjects:s05",
       "g3_divr:links_subjects:s09"
     ],
     "kuraberu": [
@@ -82,7 +81,6 @@
       "g3_divr:uses:u15",
       "g3_divr:links_math:l04",
       "g3_divr:links_math:l14",
-      "g3_divr:links_subjects:s05",
       "g3_divr:links_subjects:s09"
     ],
     "nakama": [
