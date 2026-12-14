@@ -1,11 +1,11 @@
 {
-  "schema": 3,
+  "schema": 4,
   "id": "g3_divr",
   "name": "あまりのあるわり算",
   "grade": 3,
   "subject": "sansu",
   "status": "draft",
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "core": [
     "amari"
   ],
@@ -13,27 +13,27 @@
     "facts": {
       "by": "Fable（別エージェント）",
       "on": "2026-12-11",
-      "result": "要修正（F1〜F5）→ 修正ずみ。再確認は未実施。本文照合は fulltext の出典のみ。"
+      "result": "要修正（F1〜F5）→ 修正ずみ。再確認は未実施。本文照合は fulltext の出典のみ。 2026-12-14 第4版で「ほかの教科とのつながり」を書き直し（未点検）。"
     },
     "kid": {
       "by": "Fable（別エージェント）",
       "on": "2026-12-11",
-      "result": "要修正（K1〜K6）→ 修正ずみ。再確認は未実施。"
+      "result": "要修正（K1〜K6）→ 修正ずみ。再確認は未実施。 2026-12-14 第4版で「ほかの教科とのつながり」を書き直し（未点検）。"
     }
   },
   "mugi_questions": [],
   "picks": [
     {
-      "ref": "birthday",
-      "why": "本人の たんじょう日なので 自分ごと。予想→確かめが 5分で できる。"
+      "ref": "legs",
+      "why": "理科で習う「あし6本」が、わり算の あまりで「おかしい」を 見つける 道具に なる。予想が 分かれやすい。"
     },
     {
-      "ref": "mini105",
-      "why": "手品として 家族の前で 成功できる。表を作れば しくみに 自分で 気づける。"
+      "ref": "team",
+      "why": "答えが 1つに 決まらない。あまりを どうするかを 自分で 決める 体験。体育の 時間に そのまま 使える。"
     },
     {
       "ref": "nicchi",
-      "why": "毎日の ことばに わり算が かくれている おどろき。予想の 選択肢が 作りやすい。"
+      "why": "国語で 習う 慣用句の 中に、わり算が かくれている おどろき。"
     }
   ],
   "cards": [
@@ -124,31 +124,66 @@
       "sources": [
         "ndl_crd_warizan"
       ],
-      "log": []
+      "log": [],
+      "bridge": "s04"
     },
     {
-      "id": "calendar7",
+      "id": "legs",
       "type": "try",
-      "when": "hook",
+      "when": "after",
       "needs": [
-        "g2_kuku"
+        "g3_divr"
       ],
+      "bridge": "s01",
       "ask": {
-        "q": "カレンダーの たての れつ（同じ よう日）は、数が いくつずつ ふえていると 思う？",
+        "q": "虫の あしを ぜんぶ 数えたら 26本。ぜんぶ こん虫（あし 6本）だと 思う？",
         "choices": [
-          "1ずつ",
-          "7ずつ",
-          "10ずつ"
+          "ぜんぶ こん虫",
+          "こん虫 じゃない 虫も いる"
         ]
       },
-      "how": "カレンダーの同じ曜日の列を上から読む。次に「きょうから20日後」をカレンダーで数えて曜日を確かめ、20÷7＝2あまり6 の「あまり6」と比べる。",
-      "reveal": "7ずつ！ 1しゅうかんは 7日だから。20日後は、2しゅう すすんで（14日）、あまりの 6日 ぶん すすんだ よう日に なるよ。",
-      "next": "100日後は 何よう日？（おとなと いっしょに）",
-      "needs_tools": "カレンダー",
+      "how": "26÷6＝4あまり2。こん虫だけなら、あしの数は6でわり切れるはず。あまりが出たので、こん虫だけではない（か、数えまちがい）。たとえば、こん虫3びき（18本）とクモ1ぴき（8本）で26本。理科でこん虫の体を習ったあとに。",
+      "reveal": "26÷6＝4あまり2。6本ずつに ぴったり 分けられないから、ぜんぶ こん虫 では ないんだ。たとえば こん虫 3びきと、あし 8本の クモ 1ぴき なら 26本！",
+      "next": "あしが ぜんぶで 30本 なら、どんな 組み合わせが ある？",
+      "needs_tools": "紙と えんぴつ（虫の 図かん が あると たのしい）",
+      "time": "10分",
+      "concepts": [
+        "tashikame",
+        "ikimono"
+      ],
+      "basis": "source",
+      "quote": "胸には３対６本のあしがあり（理科解説 p.41）／昆虫との主な区別点は、脚の数が8本であること（Wikipedia「クモ」）",
+      "sources": [
+        "mext_rika",
+        "wiki_kumo"
+      ],
+      "log": [],
+      "wow": 2,
+      "note": "30本は、こん虫5ひき、または こん虫1ぴき＋クモ3びき。"
+    },
+    {
+      "id": "hyoushi",
+      "type": "try",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "bridge": "s02",
+      "ask": {
+        "q": "4びょうしの 曲で、手を 14かい たたいた。1・2・3・4の まとまり（しょうせつ）は いくつ できた？",
+        "choices": [
+          "3つと 2はく",
+          "4つ",
+          "3つ ぴったり"
+        ]
+      },
+      "how": "「1・2・3・4」と声に出して、1で強くたたく。14回たたいたら、1が何回あったかと、さいごに何拍のこったかを数える。14÷4＝3あまり2 とくらべる。",
+      "reveal": "14÷4＝3あまり2。しょうせつ 3つと、あと 2はく。あまりの 2はくは、つぎの しょうせつの とちゅう なんだ。",
+      "next": "3びょうし なら、14かい たたくと どう なる？",
+      "needs_tools": "手（すきな 曲が あると たのしい）",
       "time": "5分",
       "concepts": [
-        "meguru",
-        "koyomi"
+        "matomari"
       ],
       "basis": "calc",
       "sources": [],
@@ -156,68 +191,32 @@
       "wow": 2
     },
     {
-      "id": "sunzi23",
+      "id": "team",
       "type": "try",
       "when": "after",
       "needs": [
         "g3_divr"
       ],
+      "bridge": "s03",
       "ask": {
-        "q": "「3こずつ 数えると 2こ あまり、5こずつ だと 3こ、7こずつ だと 2こ あまる」数。20より 大きい？ 小さい？",
+        "q": "クラス 27人で、4人ずつの チームを 作る。チームは いくつ？",
         "choices": [
-          "20より 小さい",
-          "20より 大きい"
+          "6チーム",
+          "7チーム",
+          "どっちも あり"
         ]
       },
-      "how": "おはじきや豆を、1こずつ増やしながら3こずつ・5こずつ・7こずつ並べ、あまりが2・3・2になる数をさがす。",
-      "reveal": "答えは 23！ これは 1500年 いじょう 前の 中国の 本『そんしさんけい』に のっている なぞなぞ なんだ。",
-      "next": "23の ほかにも 答えは ある？（ある。23に 105を たした 128 など）",
-      "fact": "『孫子算経』下巻 第26題「今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何」。答曰二十三。",
-      "needs_tools": "おはじき・まめ 30こくらい",
-      "time": "15分",
+      "how": "27÷4＝6あまり3。のこった3人で7つめのチーム（3人）を作るか、3つのチームに1人ずつ入って5人チームにするか。どちらがよいかを、ゲームのきまりで話し合う。",
+      "reveal": "どっちも あり！ のこった 3人で 7つめの チームを 作っても いいし、3つの チームに 1人ずつ 入っても いい。決めるのは、ゲームの きまりだよ。",
+      "next": "ボールが 6こ しか ない ときは、どっちが いいかな？",
+      "time": "5分",
       "concepts": [
-        "asobi",
-        "matomari"
+        "wakeru"
       ],
-      "basis": "source",
-      "sources": [
-        "yawnoc_suntzu",
-        "mactutor_sunzi"
-      ],
+      "basis": "calc",
+      "sources": [],
       "log": [],
-      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
       "wow": 2
-    },
-    {
-      "id": "collatz",
-      "type": "nazo",
-      "when": "after",
-      "needs": [
-        "g3_divr"
-      ],
-      "ask": {
-        "q": "数を 1つ えらぶ。2で わりきれる 数（ぐうすう）なら 半分に、わりきれない 数（きすう）なら 3ばいして 1を たす。これを くりかえすと、さいごは どうなると 思う？",
-        "choices": [
-          "どんどん 大きく なる",
-          "いつか 1に なる",
-          "わからない"
-        ]
-      },
-      "how": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 のように、小さい数から試す。1になったらおしまい（そのあとは 4→2→1 をくり返すだけ）。27のように長くかかる数は、おとなと電たくで。",
-      "reveal": "ためした 数は ぜんぶ 1に なった でしょう？ でも「どんな 数でも かならず 1に なる」と 言いきれた 人は、世界中で まだ だれも いないんだ。",
-      "next": "1から 20の 中で、1に なるまで いちばん 長く かかる 数は どれかな？",
-      "fact": "コラッツ予想。未解決。2^71（約2.36×10^21）までのすべての数でコンピュータにより確かめられている。",
-      "wow": 3,
-      "concepts": [
-        "kimari",
-        "nakama"
-      ],
-      "basis": "source",
-      "sources": [
-        "wiki_collatz"
-      ],
-      "log": [],
-      "quote": "Collatz conjecture: open problem … do all positive integers converge to 1? checked by computer for all starting values up to 2^71"
     }
   ],
   "curriculum": {
@@ -233,61 +232,6 @@
     "quote": "除法には割り切れない場合があり，その場合には余りを出すことを指導する。…余りの大きさは除数よりも小さくならなければならないことなどについて理解できるようにする。（p.147）"
   },
   "history": [
-    {
-      "id": "h_egypt",
-      "era": "紀元前1550年ごろ（写本。もとの本はさらに古い）",
-      "place": "古代エジプト",
-      "entity": "rhind",
-      "title": "リンド・パピルスの「倍にしていく」わり算",
-      "detail": "わる数を2倍・4倍・8倍…にした表を作り、足すとわられる数になる組み合わせを探す。1495÷65なら 16+4+2+1=23。割り切れない1500÷65では「23と1/13」と分数で答える。問題1〜6は、パン1・2・6・7・8・9こを10人で分ける問題（はじめから分数になる）。書写した書記アフメスは冒頭で、この本を「すべてのものごと、なぞ、ひみつを知るための正しい計算」と書いている。",
-      "quote": "To divide 1500 by 65 … 1500 divided by 65 is 23 and 5/65 = 1/13 remaining.（MacTutor）",
-      "kid": "",
-      "confidence": "high",
-      "concepts": [
-        "wakeru",
-        "kuraberu"
-      ],
-      "sources": [
-        "mactutor_papyri",
-        "wiki_rhind"
-      ]
-    },
-    {
-      "id": "h_euclid",
-      "era": "紀元前300年ごろ",
-      "place": "古代ギリシャ",
-      "entity": null,
-      "title": "ユークリッド『原論』第7巻 命題2（ユークリッドの互除法）",
-      "detail": "大きい数から小さい数を引けるだけ引き、その残り（あまり）で前の数を引けるだけ引く…をくり返すと、2つの数の最大公約数が求まる。例：3009と884 → あまり357, 170, 17 → 17。「引けるだけ引いた残り」は、わり算のあまりと同じ。",
-      "quote": "repeatedly subtract 884 from 3009 until the remainder is less than 884 … divide 884 into 3009; you'll get the same remainder.（Joyce）",
-      "kid": "",
-      "confidence": "high",
-      "concepts": [
-        "kimari"
-      ],
-      "sources": [
-        "joyce_euclid_vii2"
-      ]
-    },
-    {
-      "id": "h_sunzi",
-      "era": "5世紀ごろが有力（紀元前50年以降〜5世紀まで諸説あり、著者不明）",
-      "place": "中国",
-      "entity": "sunzi",
-      "title": "『孫子算経』下巻 第26題「物不知数」",
-      "detail": "3つずつ数えると2あまり、5つずつだと3あまり、7つずつだと2あまる数を問い、答えを23とする。術文は140・63・30を置いて足し、210を引く手順だけを書く。のちに「中国の剰余定理」と呼ばれる考えの源。兵法書『孫子』の作者とは別人。 成立年代は、紀元前50年より前ではありえない（戴震）とする説から3世紀説・1世紀説まであり、Wang Ling の考証による400〜460年ごろが最も有力とされる。本は古い資料を集めて編まれた可能性もある。",
-      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
-      "kid": "1500年 いじょう 前の 中国の 本に、「あまり」を 手がかりに 数を 当てる なぞなぞが のって いるよ。",
-      "confidence": "high",
-      "concepts": [
-        "asobi"
-      ],
-      "sources": [
-        "yawnoc_suntzu",
-        "mactutor_sunzi",
-        "ndl_crt"
-      ]
-    },
     {
       "id": "h_warizansho",
       "era": "1622年（元和8年）",
@@ -339,31 +283,6 @@
         "ndl_wasan1",
         "kokyuroku_1583"
       ]
-    },
-    {
-      "id": "h_obelus",
-      "era": "1659年",
-      "place": "スイス（チューリッヒ）",
-      "entity": "rahn",
-      "title": "記号「÷」の登場：ラーン『Teutsche Algebra』",
-      "detail": "わり算に÷を使った最初の本とされる。ラーンは、ラテン語やフランス語でしか読めなかった新しい代数をドイツ語で書くと約束してこの本を作った。÷は、ラーンに教えていたジョン・ペルが使っていた記号かもしれず、どちらの考案かは決めがたい。それ以前、同じ記号はひき算に使われていた。今もわり算に使う国と使わない国があり、国際規格ISO 80000-2はわり算に÷を使わないよう勧めている。",
-      "quote": "the first to use the symbol ÷ for division in Teutsche Algebra, a symbol which Pell had probably used（MacTutor）",
-      "story": {
-        "basis": "source",
-        "who": "ヨハン・ラーン（スイス）",
-        "did": "自分の国のことば（ドイツ語）で、新しい算数（代数）の本を書いた。",
-        "kid": "スイスの ラーンさんは、じぶんの 国の ことばで 算数の 本を 書いたよ。その 本に「÷」が 出て くるんだ。"
-      },
-      "kid": "",
-      "confidence": "mid",
-      "concepts": [
-        "kotoba"
-      ],
-      "sources": [
-        "mactutor_rahn",
-        "wiki_division_sign"
-      ],
-      "note": "考案者がラーンかペルかは未確定。どの国で÷をわり算に使うかの一覧は未確認なので、「英語圏」などと言い切らない。"
     }
   ],
   "reserve": [
@@ -418,6 +337,193 @@
       "sources": [
         "ccn_terakoya"
       ]
+    },
+    {
+      "id": "h_egypt",
+      "era": "紀元前1550年ごろ（写本。もとの本はさらに古い）",
+      "place": "古代エジプト",
+      "entity": "rhind",
+      "title": "リンド・パピルスの「倍にしていく」わり算",
+      "detail": "わる数を2倍・4倍・8倍…にした表を作り、足すとわられる数になる組み合わせを探す。1495÷65なら 16+4+2+1=23。割り切れない1500÷65では「23と1/13」と分数で答える。問題1〜6は、パン1・2・6・7・8・9こを10人で分ける問題（はじめから分数になる）。書写した書記アフメスは冒頭で、この本を「すべてのものごと、なぞ、ひみつを知るための正しい計算」と書いている。",
+      "quote": "To divide 1500 by 65 … 1500 divided by 65 is 23 and 5/65 = 1/13 remaining.（MacTutor）",
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "wakeru",
+        "kuraberu"
+      ],
+      "sources": [
+        "mactutor_papyri",
+        "wiki_rhind"
+      ],
+      "was": "history",
+      "kid_ok": false
+    },
+    {
+      "id": "h_euclid",
+      "era": "紀元前300年ごろ",
+      "place": "古代ギリシャ",
+      "entity": null,
+      "title": "ユークリッド『原論』第7巻 命題2（ユークリッドの互除法）",
+      "detail": "大きい数から小さい数を引けるだけ引き、その残り（あまり）で前の数を引けるだけ引く…をくり返すと、2つの数の最大公約数が求まる。例：3009と884 → あまり357, 170, 17 → 17。「引けるだけ引いた残り」は、わり算のあまりと同じ。",
+      "quote": "repeatedly subtract 884 from 3009 until the remainder is less than 884 … divide 884 into 3009; you'll get the same remainder.（Joyce）",
+      "kid": "",
+      "confidence": "high",
+      "concepts": [
+        "kimari"
+      ],
+      "sources": [
+        "joyce_euclid_vii2"
+      ],
+      "was": "history",
+      "kid_ok": false
+    },
+    {
+      "id": "h_sunzi",
+      "era": "5世紀ごろが有力（紀元前50年以降〜5世紀まで諸説あり、著者不明）",
+      "place": "中国",
+      "entity": "sunzi",
+      "title": "『孫子算経』下巻 第26題「物不知数」",
+      "detail": "3つずつ数えると2あまり、5つずつだと3あまり、7つずつだと2あまる数を問い、答えを23とする。術文は140・63・30を置いて足し、210を引く手順だけを書く。のちに「中国の剰余定理」と呼ばれる考えの源。兵法書『孫子』の作者とは別人。 成立年代は、紀元前50年より前ではありえない（戴震）とする説から3世紀説・1世紀説まであり、Wang Ling の考証による400〜460年ごろが最も有力とされる。本は古い資料を集めて編まれた可能性もある。",
+      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
+      "kid": "1500年 いじょう 前の 中国の 本に、「あまり」を 手がかりに 数を 当てる なぞなぞが のって いるよ。",
+      "confidence": "high",
+      "concepts": [
+        "asobi"
+      ],
+      "sources": [
+        "yawnoc_suntzu",
+        "mactutor_sunzi",
+        "ndl_crt"
+      ],
+      "was": "history",
+      "kid_ok": true
+    },
+    {
+      "id": "h_obelus",
+      "era": "1659年",
+      "place": "スイス（チューリッヒ）",
+      "entity": "rahn",
+      "title": "記号「÷」の登場：ラーン『Teutsche Algebra』",
+      "detail": "わり算に÷を使った最初の本とされる。ラーンは、ラテン語やフランス語でしか読めなかった新しい代数をドイツ語で書くと約束してこの本を作った。÷は、ラーンに教えていたジョン・ペルが使っていた記号かもしれず、どちらの考案かは決めがたい。それ以前、同じ記号はひき算に使われていた。今もわり算に使う国と使わない国があり、国際規格ISO 80000-2はわり算に÷を使わないよう勧めている。",
+      "quote": "the first to use the symbol ÷ for division in Teutsche Algebra, a symbol which Pell had probably used（MacTutor）",
+      "story": {
+        "basis": "source",
+        "who": "ヨハン・ラーン（スイス）",
+        "did": "自分の国のことば（ドイツ語）で、新しい算数（代数）の本を書いた。",
+        "kid": "スイスの ラーンさんは、じぶんの 国の ことばで 算数の 本を 書いたよ。その 本に「÷」が 出て くるんだ。"
+      },
+      "kid": "",
+      "confidence": "mid",
+      "concepts": [
+        "kotoba"
+      ],
+      "sources": [
+        "mactutor_rahn",
+        "wiki_division_sign"
+      ],
+      "note": "考案者がラーンかペルかは未確定。どの国で÷をわり算に使うかの一覧は未確認なので、「英語圏」などと言い切らない。",
+      "was": "history",
+      "kid_ok": false
+    },
+    {
+      "id": "calendar7",
+      "type": "try",
+      "when": "hook",
+      "needs": [
+        "g2_kuku"
+      ],
+      "ask": {
+        "q": "カレンダーの たての れつ（同じ よう日）は、数が いくつずつ ふえていると 思う？",
+        "choices": [
+          "1ずつ",
+          "7ずつ",
+          "10ずつ"
+        ]
+      },
+      "how": "カレンダーの同じ曜日の列を上から読む。次に「きょうから20日後」をカレンダーで数えて曜日を確かめ、20÷7＝2あまり6 の「あまり6」と比べる。",
+      "reveal": "7ずつ！ 1しゅうかんは 7日だから。20日後は、2しゅう すすんで（14日）、あまりの 6日 ぶん すすんだ よう日に なるよ。",
+      "next": "100日後は 何よう日？（おとなと いっしょに）",
+      "needs_tools": "カレンダー",
+      "time": "5分",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "basis": "calc",
+      "sources": [],
+      "log": [],
+      "wow": 2,
+      "was": "cards",
+      "kid_ok": true
+    },
+    {
+      "id": "sunzi23",
+      "type": "try",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "「3こずつ 数えると 2こ あまり、5こずつ だと 3こ、7こずつ だと 2こ あまる」数。20より 大きい？ 小さい？",
+        "choices": [
+          "20より 小さい",
+          "20より 大きい"
+        ]
+      },
+      "how": "おはじきや豆を、1こずつ増やしながら3こずつ・5こずつ・7こずつ並べ、あまりが2・3・2になる数をさがす。",
+      "reveal": "答えは 23！ これは 1500年 いじょう 前の 中国の 本『そんしさんけい』に のっている なぞなぞ なんだ。",
+      "next": "23の ほかにも 答えは ある？（ある。23に 105を たした 128 など）",
+      "fact": "『孫子算経』下巻 第26題「今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何」。答曰二十三。",
+      "needs_tools": "おはじき・まめ 30こくらい",
+      "time": "15分",
+      "concepts": [
+        "asobi",
+        "matomari"
+      ],
+      "basis": "source",
+      "sources": [
+        "yawnoc_suntzu",
+        "mactutor_sunzi"
+      ],
+      "log": [],
+      "quote": "今有物不知其數，三三數之賸二，五五數之賸三，七七數之賸二，問物幾何？答曰二十三。",
+      "wow": 2,
+      "was": "cards",
+      "kid_ok": true
+    },
+    {
+      "id": "collatz",
+      "type": "nazo",
+      "when": "after",
+      "needs": [
+        "g3_divr"
+      ],
+      "ask": {
+        "q": "数を 1つ えらぶ。2で わりきれる 数（ぐうすう）なら 半分に、わりきれない 数（きすう）なら 3ばいして 1を たす。これを くりかえすと、さいごは どうなると 思う？",
+        "choices": [
+          "どんどん 大きく なる",
+          "いつか 1に なる",
+          "わからない"
+        ]
+      },
+      "how": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1 のように、小さい数から試す。1になったらおしまい（そのあとは 4→2→1 をくり返すだけ）。27のように長くかかる数は、おとなと電たくで。",
+      "reveal": "ためした 数は ぜんぶ 1に なった でしょう？ でも「どんな 数でも かならず 1に なる」と 言いきれた 人は、世界中で まだ だれも いないんだ。",
+      "next": "1から 20の 中で、1に なるまで いちばん 長く かかる 数は どれかな？",
+      "fact": "コラッツ予想。未解決。2^71（約2.36×10^21）までのすべての数でコンピュータにより確かめられている。",
+      "wow": 3,
+      "concepts": [
+        "kimari",
+        "nakama"
+      ],
+      "basis": "source",
+      "sources": [
+        "wiki_collatz"
+      ],
+      "log": [],
+      "quote": "Collatz conjecture: open problem … do all positive integers converge to 1? checked by computer for all starting values up to 2^71",
+      "was": "cards",
+      "kid_ok": true
     }
   ],
   "uses": [
@@ -801,129 +907,240 @@
   ],
   "links_subjects": [
     {
+      "id": "s01",
       "subject": "rika",
-      "skill": "r_pgrow",
-      "topic": "植物の育ち方：たねまき",
-      "how": "はちや花だんに何こずつまくか。たりない分もまく場所が要る（切り上げ）。",
+      "grade": "3",
+      "topic": "こん虫の体：あしは 6本",
+      "skill": "r_insect",
       "strength": "school",
-      "kid": "たねを 3こずつ まくと、はちは いくつ いる？",
+      "direction": "both",
+      "explicit": false,
+      "activity": "こん虫の成虫の体は頭・胸・腹の3つの部分からでき、胸に3対6本のあしがあることを、いくつかの虫をくらべて調べる。",
+      "math_use": "あしの数を6でわると、こん虫の数になる。あまりが出たら「6本ずつにならない＝こん虫だけではない（または数えまちがい）」と分かる。あまりが「おかしさ」を教えてくれる。",
+      "ref": {
+        "source": "mext_rika",
+        "page": "41",
+        "quote": "昆虫の成虫の体は頭，胸，腹の三つの部分からできていること，頭には目や触角，口があること，胸には３対６本のあしがあり"
+      },
+      "kid": "あしが 26本。6本ずつ だと 2本 あまる。こん虫だけ じゃ ないかも！",
+      "card": "legs",
       "concepts": [
-        "matomari",
+        "tashikame",
         "ikimono"
       ],
-      "id": "s01",
-      "sources": []
+      "sources": [
+        "mext_rika"
+      ]
     },
     {
-      "subject": "rika",
-      "skill": "r_cycle",
-      "topic": "こん虫の育ち方：かんさつ日記",
-      "how": "かんさつの日数を「何週間と何日」で表す（7でわる）。",
+      "id": "s02",
+      "subject": "ongaku",
+      "grade": "1-6",
+      "topic": "拍と 拍子（音楽の しくみ）",
+      "skill": null,
       "strength": "school",
+      "direction": "subject_helps",
+      "explicit": false,
+      "activity": "手拍子や歩きで拍を感じ、いくつかの拍がアクセントをともなってくり返す「拍子」の音楽をあつかう（〔共通事項〕で全学年）。",
+      "math_use": "4拍子で14拍たたくと 14÷4＝3あまり2 → 3小節と2拍。あまりは「つぎの小節のとちゅう」。同じ数ずつのまとまり（小節）と、まとまりきらない分（あまり）が耳と体で分かる。",
+      "ref": {
+        "source": "mext_ongaku",
+        "page": "137",
+        "quote": "拍とは，音楽に合わせて手拍子をしたり歩いたりすることができるような，一定の間隔をもって刻まれるものである。…いくつかの拍が一定のアクセントのパターンを伴って繰り返される拍子のある音楽"
+      },
+      "kid": "4びょうしで 14はく。3しょうせつと 2はく だね。",
+      "card": "hyoushi",
+      "concepts": [
+        "matomari"
+      ],
+      "sources": [
+        "mext_ongaku"
+      ]
+    },
+    {
+      "id": "s03",
+      "subject": "taiiku",
+      "grade": "3-4",
+      "topic": "ゲームの チーム分け",
+      "skill": null,
+      "strength": "school",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "中学年のゲームは、人数を少なくするなどして、やさしくしたゲームで行う。",
+      "math_use": "27人を4人ずつに分けると 6チームあまり3。あまりの3人で7つめのチームを作るか、3チームを5人にするか。答えは計算だけでは決まらず、ゲームのきまり（ボールの数、コートの数）で決める。",
+      "ref": {
+        "source": "mext_taiiku",
+        "page": "96",
+        "quote": "易しいゲームとは，…プレイヤーの人数（プレイヤーの人数を少なくしたり，攻める側のプレイヤーの人数が守る側のプレイヤーの人数を上回るようにしたりすること）"
+      },
+      "kid": "27人で 4人ずつ。6チームと 3人。3人は どう する？",
+      "card": "team",
+      "concepts": [
+        "wakeru"
+      ],
+      "sources": [
+        "mext_taiiku"
+      ]
+    },
+    {
+      "id": "s04",
+      "subject": "kokugo",
+      "grade": "3-4",
+      "topic": "ことわざ・かんようく",
+      "skill": null,
+      "strength": "school",
+      "direction": "both",
+      "explicit": false,
+      "activity": "長い間使われてきたことわざや慣用句、故事成語の意味を知り、ふだんの生活でも使う。",
+      "math_use": "「にっちもさっちも」は、そろばんの割り算九九（2でも3でも割り切れない）から来たとされることば。国語で習うことばの中に、わり算がかくれている。",
+      "ref": {
+        "source": "mext_kokugo",
+        "page": "89",
+        "quote": "長い間使われてきたことわざや慣用句，故事成語などの意味を知り，日常生活でも使うようにすることに関する内容を示している。"
+      },
+      "kid": "",
+      "card": "nicchi",
+      "concepts": [
+        "kotoba",
+        "dougu"
+      ],
+      "sources": [
+        "mext_kokugo",
+        "ndl_crd_warizan"
+      ]
+    },
+    {
+      "id": "s05",
+      "subject": "gaikokugo",
+      "grade": "3-4",
+      "topic": "えい語の よう日",
+      "skill": null,
+      "strength": "school",
+      "direction": "subject_helps",
+      "explicit": false,
+      "activity": "時刻や曜日、場所など、身近なことがらについて、絵や写真を見せながら話す。",
+      "math_use": "曜日は7つでひとまわり（Sunday から Saturday）。「10日後は何曜日？」は 10÷7＝1あまり3 → 3つ先の曜日。あまりがそのまま答えになる場面。",
+      "ref": {
+        "source": "mext_gaikokugo",
+        "page": "35",
+        "quote": "時刻や曜日，場所など，日常生活に関する身近で簡単な事柄について，人前で実物やイラスト，写真などを見せながら，自分の考えや気持ちなどを話す活動。"
+      },
+      "kid": "よう日は 7つで ひとまわり。えい語でも 同じ だね。",
+      "concepts": [
+        "meguru",
+        "koyomi"
+      ],
+      "sources": [
+        "mext_gaikokugo"
+      ]
+    },
+    {
+      "id": "s06",
+      "subject": "rika",
+      "grade": "3",
+      "topic": "植物の 育ち方：たねまき",
+      "skill": "r_pgrow",
+      "strength": "school",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "身の回りの生物を探したり育てたりしながら、植物の育ち方の順序や体のつくりを調べる。",
+      "math_use": "たね20こを3こずつ鉢にまくと 6鉢あまり2。あまりの2こもまくなら鉢は7こいる（切り上げ）。",
+      "ref": {
+        "source": "mext_rika",
+        "page": "39",
+        "quote": "身の回りの生物について，探したり育てたりする中で，それらの様子や周辺の環境，成長の過程や体のつくりに着目して，それらを比較しながら調べる"
+      },
+      "kid": "たねを 3こずつ まくと、はちは いくつ いる？",
+      "concepts": [
+        "ikimono"
+      ],
+      "sources": [
+        "mext_rika"
+      ]
+    },
+    {
+      "id": "s07",
+      "subject": "rika",
+      "grade": "3",
+      "topic": "こん虫の 育ち方：かんさつ日記",
+      "skill": "r_cycle",
+      "strength": "school",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "卵→幼虫→蛹→成虫のように、こん虫の育ち方の順序を、育てながら調べる。",
+      "math_use": "かんさつの日数を「何週間と何日」で表す（7でわる）。23日め＝3週間と2日。",
+      "ref": {
+        "source": "mext_rika",
+        "page": "41",
+        "quote": "昆虫の育ち方には，「卵→幼虫→蛹→成虫」というような一定の順序があることを捉えるようにする。"
+      },
       "kid": "かんさつ 23日め。3しゅうかんと 2日だね。",
       "concepts": [
         "kaeru",
         "ikimono"
       ],
-      "id": "s02",
-      "sources": []
+      "sources": [
+        "mext_rika"
+      ]
     },
     {
-      "subject": "rika",
-      "skill": "r_insect",
-      "topic": "こん虫の体：あしは6本",
-      "how": "あしの数から虫の数を求める。あまりが出たら「数えまちがいかも」と気づく（あまりの意味を考えるきっかけ）。",
-      "strength": "school",
-      "kid": "あしが 26本。6本ずつ だと 2本 あまる…？ どこかで 数えまちがえたかも。",
-      "concepts": [
-        "tashikame",
-        "ikimono"
-      ],
-      "id": "s03",
-      "sources": []
-    },
-    {
-      "subject": "shakai",
+      "id": "s08",
+      "subject": "katei",
+      "grade": "5-6",
+      "topic": "ちょうりの 材料の 分量（先の学年）",
       "skill": null,
-      "topic": "こよみ・曜日・えと",
-      "how": "曜日は7、干支は12でひとまわり。「何年後のえとは？」は12でわったあまり。3年社会の内容ではないが、くらしで自然に出会う。",
+      "strength": "school",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "調理に必要な材料の分量や手順を考えて、調理の計画を立てる。",
+      "math_use": "卵を7こ使う。4こ入りパックは 7÷4＝1あまり3 → 2パック買う（切り上げ）。3年のあまりの考え方が、5・6年の買い物計画で生きる。",
+      "ref": {
+        "source": "mext_katei",
+        "page": "38",
+        "quote": "調理に必要な材料の分量や手順が分かり，調理計画について理解すること。"
+      },
+      "kid": "",
+      "concepts": [
+        "tabemono"
+      ],
+      "sources": [
+        "mext_katei"
+      ]
+    },
+    {
+      "id": "s09",
+      "subject": "shakai",
+      "grade": "",
+      "topic": "こよみ・えと",
+      "skill": null,
       "strength": "life",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "（3年社会の内容ではない）年賀状、カレンダー、お祭りの日などで、くらしの中で出会う。",
+      "math_use": "曜日は7、干支は12でひとまわり。「何年後のえとは？」は12でわったあまり。",
       "kid": "えとは 12年で ひとまわり。13年後は 1つ すすんだ えとだよ。",
       "concepts": [
         "meguru",
         "koyomi"
       ],
-      "id": "s04",
       "sources": []
     },
     {
-      "subject": "shakai",
-      "skill": null,
-      "topic": "むかしのくらし・そろばん・寺子屋",
-      "how": "『塵劫記』は江戸時代に広く読まれた算術書。数あての遊びは授業のつかみになる。",
-      "strength": "life",
-      "kid": "",
-      "concepts": [
-        "dougu",
-        "asobi"
-      ],
-      "sources": [
-        "ndl_wasan1"
-      ],
-      "id": "s05"
-    },
-    {
-      "subject": "ongaku",
-      "skill": null,
-      "topic": "拍子と小節",
-      "how": "4拍子で14拍なら 14÷4=3あまり2 → 3小節と2拍。",
-      "strength": "school",
-      "kid": "4びょうしで 14はく。3しょうせつと 2はく だね。",
-      "concepts": [
-        "matomari"
-      ],
-      "id": "s06",
-      "sources": []
-    },
-    {
-      "subject": "taiiku",
-      "skill": null,
-      "topic": "チーム分け・ならび方",
-      "how": "何人ずつ何列、あまりの人をどう入れるか。",
-      "strength": "life",
-      "kid": "",
-      "concepts": [
-        "wakeru"
-      ],
-      "id": "s07",
-      "sources": []
-    },
-    {
+      "id": "s10",
       "subject": "seikatsu",
+      "grade": "",
+      "topic": "家の お手つだい・おやつ分け",
       "skill": null,
-      "topic": "家のお手伝い・買い物",
-      "how": "おやつの分け方、袋づめ、おつり。",
       "strength": "life",
+      "direction": "math_helps",
+      "explicit": false,
+      "activity": "（教科の内容ではない）おやつを分ける、ふくろにつめる、くつを箱にしまう。",
+      "math_use": "きょうだいで分けてあまったら、どうするか（切る・次の日・じゃんけん）。あまりの「その後」を家族で決める。",
       "kid": "",
       "concepts": [
         "wakeru",
         "tabemono"
       ],
-      "id": "s08",
-      "sources": []
-    },
-    {
-      "subject": "kokugo",
-      "skill": null,
-      "topic": "ことば「ずつ」「あまる」「たりない」",
-      "how": "「ずつ」はかけ算（3こずつ4人に）にもわり算にも出る。ことばだけで式を決めず、場面を思いうかべる。「あまる」と「たりない」の区別が、切り上げ・切り捨ての判断を助ける。",
-      "strength": "school",
-      "kid": "「ずつ」が 出て きたら、かけ算かな？ わり算かな？ ばめんを 思いうかべて みよう。",
-      "concepts": [
-        "tashikame",
-        "kotoba"
-      ],
-      "id": "s09",
       "sources": []
     }
   ],
@@ -1026,7 +1243,7 @@
   "talk": {
     "dinner": [
       "「にっちもさっちも」って、もとは そろばんの わり算の ことば なんだって。",
-      "らいねんの たんじょう日、何よう日か 当てて みる？",
+      "虫の あしが 26本 あったら、ぜんぶ こん虫 かな？",
       "おやつが 1こ あまったら、どう 分ける？"
     ],
     "faq": [
@@ -1060,9 +1277,11 @@
       "高校 合同式の入口：曜日を「7で わった あまり」で 数に する。"
     ],
     "bridge": [
-      "理科 たねまき（r_pgrow）→ 算数のわざ「あまりの 分も 1つ いる（切り上げ）」",
+      "理科 こん虫の あし（r_insect）→ わざ「あまりが 出たら おかしい と 気づく」（legs）",
+      "音楽 拍子 → わざ「同じ 数ずつ まとめて、のこりは つぎの とちゅう」（hyoushi）",
+      "体育 チーム分け → わざ「あまりの 分を どうするか、きまりで 決める」（team）",
       "理科 かんさつ日記（r_cycle）→ わざ「7で わって 何週間と 何日」",
-      "理科 こん虫の あし（r_insect）→ わざ「あまりが 出たら おかしい と 気づく」"
+      "理科 たねまき（r_pgrow）→ わざ「あまりの 分も 1つ いる（切り上げ）」"
     ],
     "why": [
       "あまりは どうして わる数より 小さいの？ →（正）あまりで もう1回 分けられるから／いつも 1だから／九九に ないから",
@@ -1443,6 +1662,96 @@
         "date": "2026-12-11"
       },
       "note": "成立年代の諸説（戴震：前50年より前ではない、Wylie：3世紀、Dickson：1世紀、Wang Ling：400〜460年ごろが最も説得的）。"
+    },
+    {
+      "key": "mext_rika",
+      "title": "小学校学習指導要領（平成29年告示）解説 理科編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/content/20211020-mxt_kyoiku02-100002607_05.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "mext_ongaku",
+      "title": "小学校学習指導要領（平成29年告示）解説 音楽編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/component/a_menu/education/micro_detail/__icsFiles/afieldfile/2019/03/18/1387017_007.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "mext_taiiku",
+      "title": "小学校学習指導要領（平成29年告示）解説 体育編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "mext_kokugo",
+      "title": "小学校学習指導要領（平成29年告示）解説 国語編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "mext_gaikokugo",
+      "title": "小学校学習指導要領（平成29年告示）解説 外国語活動・外国語編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/content/20220614-mxt_kyoiku02-100002607_11.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "mext_katei",
+      "title": "小学校学習指導要領（平成29年告示）解説 家庭編",
+      "author": "文部科学省",
+      "year": "2017",
+      "url": "https://www.mext.go.jp/content/20240918-mxt_kyoiku01-100002607_02.pdf",
+      "tier": "institution",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      },
+      "note": "文部科学省サイトの現在の掲載版。ページは印刷ページ（tools/kaisetsu.py で本文検索）。"
+    },
+    {
+      "key": "wiki_kumo",
+      "title": "クモ",
+      "author": "Wikipedia（日本語版）",
+      "year": "",
+      "url": "https://ja.wikipedia.org/wiki/クモ",
+      "tier": "web",
+      "checked": {
+        "how": "fulltext",
+        "date": "2026-12-14"
+      }
     }
   ]
 }

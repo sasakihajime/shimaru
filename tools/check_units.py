@@ -84,7 +84,11 @@ ENUM = {
     'basis': {'source', 'calc', 'guess'},
     'how': {'fulltext', 'snippet', 'abstract', 'none'},
     'tier': {'original', 'institution', 'web'},
+    'direction': {'math_helps', 'subject_helps', 'both'},
+    'subject': {'kokugo', 'shakai', 'rika', 'seikatsu', 'ongaku', 'zukou', 'katei', 'taiiku',
+                'gaikokugo', 'sougou', 'doutoku', 'tokkatsu'},
 }
+GRADE = re.compile(r'^([1-6](-[1-6])?)?$')
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 SECTIONS = ('cards', 'history', 'reserve', 'uses', 'links_math', 'links_subjects', 'misconceptions')
 links = {t: [] for t in TAGS}
@@ -134,8 +138,8 @@ def check_unit(path):
         E(f'{name}: status が index.json と合わない')
     if not os.path.exists(os.path.join(D, f'{uid}.md')):
         W(f'{name}: {uid}.md がない（python3 tools/units_md.py {uid}）')
-    if u.get('schema') != 3:
-        W(f'{name}: schema が 3 ではない')
+    if u.get('schema') != 4:
+        W(f'{name}: schema が 4 ではない')
     if uid not in SKILLS:
         E(f'{name}: スキル id {uid} が src/ にない')
     if u.get('status') not in ENUM['status']:
@@ -247,6 +251,43 @@ def check_unit(path):
                     E(f'{name}: {where} の strength が {it.get("strength")}（school / life。こじつけは載せない）')
                 if it.get('skill') is not None and it['skill'] not in SKILLS:
                     E(f'{name}: {where} の skill {it["skill"]} が src/ にない')
+                if it.get('subject') not in ENUM['subject']:
+                    E(f'{name}: {where} の subject が {it.get("subject")}')
+                if it.get('direction') not in ENUM['direction']:
+                    E(f'{name}: {where} の direction が {it.get("direction")}（math_helps / subject_helps / both）')
+                if not GRADE.match(str(it.get('grade', ''))):
+                    E(f'{name}: {where} の grade は "3" や "3-4" の形（くらしなら ""）')
+                for k in ('activity', 'math_use'):
+                    if not it.get(k):
+                        E(f'{name}: {where} に {k} がない')
+                ref = it.get('ref')
+                if it.get('strength') == 'school':
+                    if not (isinstance(ref, dict) and ref.get('source') and ref.get('page') and ref.get('quote')):
+                        E(f'{name}: {where} は school なのに ref（相手の教科の解説の source / page / quote）がない')
+                    elif ref['source'] not in src:
+                        E(f'{name}: {where} の ref.source {ref["source"]} が sources にない')
+                    else:
+                        if src[ref['source']].get('checked', {}).get('how') != 'fulltext':
+                            E(f'{name}: {where} の ref.source は本文で確かめた出典にする')
+                        if ref['source'] not in ks:
+                            E(f'{name}: {where} の ref.source を sources にも入れる')
+                        if len(ref['quote']) > 120:
+                            W(f'{name}: {where} の ref.quote が {len(ref["quote"])} 字（100字くらいまで）')
+                if it.get('card') and it['card'] not in {c.get('id') for c in u.get('cards', [])}:
+                    E(f'{name}: {where} の card {it["card"]} が cards にない')
+    # つながり（ほかの教科）が主役。歴史はおまけ
+    ls = u.get('links_subjects', [])
+    school = [x for x in ls if x.get('strength') == 'school']
+    if len(school) < 3:
+        W(f'{name}: 解説で裏づけた ほかの教科とのつながり（school）が {len(school)} 件（3件いじょう）')
+    if len({x.get('subject') for x in school}) < 3:
+        W(f'{name}: school のつながりの教科が {len({x.get("subject") for x in school})} 種類（3教科いじょう）')
+    if len(u.get('history', [])) > 2:
+        W(f'{name}: history が {len(u["history"])} 件（2件まで。ほかは reserve へ）')
+    ls_ids = {x.get('id') for x in ls}
+    for c in u.get('cards', []):
+        if c.get('bridge') and c['bridge'] not in ls_ids:
+            E(f'{name}: cards:{c.get("id")} の bridge {c["bridge"]} が links_subjects にない')
     if len(u.get('cards', [])) > 6:
         E(f'{name}: cards が {len(u["cards"])} 枚（6枚まで。ほかは reserve へ）')
     picks = u.get('picks', [])
@@ -256,6 +297,9 @@ def check_unit(path):
     for p in picks:
         if p.get('ref') not in card_ids:
             E(f'{name}: picks の {p.get("ref")} が cards にない')
+    bridged = {c.get('id') for c in u.get('cards', []) if c.get('bridge')}
+    if picks and not any(p.get('ref') in bridged for p in picks):
+        E(f'{name}: picks に ほかの教科への橋（bridge のあるカード）が1つもない')
     used_src.update(u.get('curriculum', {}).get('sources', []))
     for k in set(u.get('curriculum', {}).get('sources', [])) - set(src):
         E(f'{name}: curriculum の出典 {k} が sources にない')

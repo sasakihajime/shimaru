@@ -1,5 +1,5 @@
 {
-  "schema": 3,
+  "schema": 4,
   "id": "スキルid（src/sansu.js か src/rika_q.js と同じ）",
   "name": "単元名",
   "grade": 3,
@@ -9,13 +9,14 @@
   "core": ["この単元の核の考え方（concepts.json の ideas から1〜2個）"],
   "reviewed": {"facts": {"by": null, "on": null}, "kid": {"by": null, "on": null}},
   "mugi_questions": [],
-  "picks": [{"ref": "cards の id", "why": "選んだ理由（本人に関係する・予想できる・5分でできる）"}],
+  "picks": [{"ref": "cards の id", "why": "選んだ理由（本人に関係する・予想できる・5分でできる）。3つのうち1つ以上は bridge のあるカード"}],
   "cards": [
     {
       "id": "短い英字",
       "type": "hee / try / nazo / story",
       "when": "hook（つかみ）/ after（習ったあと）/ bridge（橋）",
       "needs": ["前提のスキルid（なければ空）"],
+      "bridge": "ほかの教科へつなぐカードなら links_subjects の id（なければ書かない）",
       "ask": {"q": "先に出す問い（kid の書き方）", "choices": ["予想の選択肢を2〜3"]},
       "how": "（try のとき）大人向けのやり方。理科なら safety と season も書く",
       "reveal": "答えとおどろき（kid の書き方、1〜3文）",
@@ -30,6 +31,21 @@
     }
   ],
   "curriculum": {"ref": "", "summary": "解説の本文（ページ番号つき）", "quote": "", "sources": [], "note": "", "game_match": ""},
+  "links_subjects": [
+    {
+      "id": "s01", "subject": "kokugo / shakai / rika / seikatsu / ongaku / zukou / katei / taiiku / gaikokugo / sougou / doutoku / tokkatsu",
+      "grade": "相手の教科の学年（\"3\" や \"3-4\"。くらしなら \"\"）", "topic": "",
+      "skill": null,
+      "strength": "school（相手の教科の解説にその活動がある）/ life（くらしで出会う）",
+      "direction": "math_helps / subject_helps / both",
+      "explicit": false,
+      "activity": "その教科で実際にやること（解説に書いてあること）",
+      "math_use": "そこでこの単元の考え方がどう出るか（数字の例つき）",
+      "ref": {"source": "解説の出典 key", "page": "印刷ページ", "quote": "解説の該当箇所（100字くらいまで）"},
+      "card": "この つながりを出すカードの id（あれば）",
+      "kid": "", "concepts": [], "sources": ["ref.source も入れる"]
+    }
+  ],
   "history": [
     {
       "id": "h_xxx", "era": "", "place": "", "entity": "entities.json の id（あれば）",
@@ -38,10 +54,9 @@
       "kid": "", "confidence": "high / mid / low", "concepts": [], "sources": [], "note": ""
     }
   ],
-  "reserve": [{"id": "r_xxx", "fact": "", "kid": "", "kid_ok": false, "concepts": [], "sources": []}],
+  "reserve": [{"id": "r_xxx", "fact": "", "kid": "", "kid_ok": false, "was": "history / cards（そこから移したとき）", "concepts": [], "sources": []}],
   "uses": [{"id": "u01", "type": "", "scene": "", "example": "", "kid": "", "concepts": [], "basis": "calc", "sources": []}],
   "links_math": [{"id": "l01", "skill": null, "grade": 4, "topic": "", "relation": "prereq / same_structure / extends / story", "how": "", "kid": "", "concepts": []}],
-  "links_subjects": [{"id": "s01", "subject": "rika / shakai / ongaku / taiiku / seikatsu / kokugo / sansu", "skill": null, "topic": "", "how": "", "strength": "school / life", "kid": "", "concepts": [], "sources": []}],
   "misconceptions": [{"id": "m01", "name": "", "detail": "", "example_wrong": "", "fix": "", "concepts": [], "sources": []}],
   "talk": {"dinner": [], "faq": [{"q": "", "a": ""}]},
   "game_ideas": {"hooks": [], "nozoki": [], "bridge": [], "why": [], "themes": []},

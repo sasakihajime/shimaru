@@ -78,8 +78,8 @@ npm test                      # build + check + repeat
 - 読みの補正：「しまる」→シマル、「むぎさん」→ムギさん。
 
 ## 単元しらべデータベース
-- `docs/units/`：単元ごとの子ども向けカード（予想→おどろき→つぎの問い）と、大人向けの背景・つながり（目的は「知るって たのしい」）。しくみは `docs/units/README.md`、新しい単元は `docs/units/PROMPT.md`。
-- 点検 `python3 tools/check_units.py --write`（出典・タグ・3年までの漢字）、保護者向け要約の生成 `python3 tools/units_md.py <id>`。`status: done` は Hajime が付ける。
+- `docs/units/`：単元ごとの**ほかの教科とのつながり**（相手の教科の学習指導要領解説で確かめ、ページと引用つき）を中心に、子ども向けカード（予想→おどろき→つぎの問い）と大人向けの背景（目的は「知るって たのしい」。歴史はおまけ）。しくみは `docs/units/README.md`、新しい単元は `docs/units/PROMPT.md`。
+- 点検 `python3 tools/check_units.py --write`（出典・タグ・3年までの漢字）、保護者向け要約の生成 `python3 tools/units_md.py <id>`、解説の本文検索 `python3 tools/kaisetsu.py search 語 -s 教科`。`status: done` は Hajime が付ける。
 
 ## これからやること
 - `docs/roadmap.md` を見る（単元に入る前の「授業」機能の案など）。

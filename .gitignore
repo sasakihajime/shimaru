@@ -11,3 +11,4 @@ tools/voice/shimaru_voice*/
 *.wav
 *.m4a
 shimaru-voice*.json
+.cache/
