@@ -39,6 +39,7 @@ npm test                      # build + check + repeat
 | ex2.js | 算数の説明（v5以降の追加分）、`emb()`, `pill()` |
 | rika_ex.js / rika_ex2.js | 理科の説明（現象を動かすアニメ）。rika_ex2 は rika_ex の `EX.*` を包んで拡張している |
 | bridge.js | 考え方の「わざ」`WAZA`・算数と理科の「橋」`BR`・のぞき問題 `NZ`・つながり画面 |
+| aibou.js | しまると いっしょに（ペースの3パターン `PACES`、しまるの あたま `MIND`、相棒交代型の「しまるの番」）。記録は `S.pace`・`S.mind`（しまるのノート）・`S.paceLog` |
 | ui.js | 画面（ホーム・地図・問題・結果・たからばこ・きろく）と `module.exports`（テスト用） |
 | base.css / new.css / template.html | 見た目と HTML のわく |
 | assets/voice/clips.js | しまるの声 33本（Irodori-TTS で Mac 上で生成 → MP3 化）。build 時に voice.js へ差しこむ |

@@ -122,3 +122,13 @@ table.t2 th{background:#E6ECF2}table.t2 td.q{background:var(--sand);color:var(--
 details.design summary{cursor:pointer}details.design{margin-bottom:12px}
 .why{margin-top:10px;padding:10px;border:3px solid var(--line);border-radius:18px;background:#FFF8E1}.whyt{font-weight:900;margin-bottom:6px}
 .fld{color:var(--soft);font-weight:700;font-size:.72rem}.h4s{margin:10px 0 4px;font-size:.95rem}
+/* しまると いっしょに（相棒交代型） */
+.abwrap .abq{margin:10px 0;padding:10px;border-radius:14px;background:var(--bg)}
+.abwrap .ab-form{justify-content:center;flex-wrap:wrap}
+.abwrap .blank.filled{min-width:2.4em;background:#fff;border-style:dashed;cursor:default}
+.abwrap .ab-ans{font-weight:900;font-size:1.3rem;text-align:center}
+.abwrap .abjudge .btn{font-size:1.15rem}
+.abwrap .btn.picked{outline:3px solid var(--sea)}
+.abteach{margin-top:10px}.abw{display:block;margin-top:10px;font-size:.88rem}.abw input{display:block;width:100%;margin-top:4px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--ink)}
+.paceopt{display:block;margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--bg)}.paceopt input{margin-right:6px}.paceopt small{display:block;font-size:.82rem;margin-top:2px}
+.abwrap .card{max-height:calc(100dvh - 24px);overflow:auto}
