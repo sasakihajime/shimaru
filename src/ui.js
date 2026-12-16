@@ -88,7 +88,7 @@ function start(mode,arg){
   if(!queue.length){home();return}
   if(mode==='isle'){S.lastIsl[ISLM[arg].subj]=arg;save()}
   sess={mode,arg,queue,i:0,results:[],combo:0,best:0,gained:0,hints:0,retryN:0,avoid:new Set(),used:new Set(),lvl:{},exSeen:new Set(),lv0:level(S.stars),open0:ISL.filter(i=>unlocked(i.id)).map(i=>i.id)};
-  speak(mode==='train'?'train':'go');nextQ();
+  paceLog('s');save();speak(mode==='train'?'train':'go');const lsk=lessonFor();if(lsk)runLesson(lsk,()=>{if(sess)nextQ()});else nextQ();
 }
 function nextQ(){
   if(sess.i>=sess.queue.length){result();return}
@@ -148,7 +148,7 @@ function answerText(q){if(q.choices)return q.ans[0];return q.form.map(x=>typeof 
 function submit(user,btn){
   const q=sess.q,ms=Date.now()-sess.t0,ok=isRight(q,user);sess.locked=true;
   let score=ok?1:0;if(ok&&sess.hint)score=.5;else if(ok&&SKM[q.skill].fluent&&ms>9000)score=.75;
-  record(q.skill,score,ms);
+  record(q.skill,score,ms);paceLog('q');
   const trap=ok?null:matchTrap(q,user);if(trap&&trap.tag){st(trap.tag).flag=1;save()}
   sess.results[sess.i]={ok,skill:q.skill,score,hint:sess.hint,rev:!!sess.item.rev,retry:!!sess.item.retry};lvlStep(q.skill,ok&&score>=.75);
   const eb=$('#exb');if(eb)eb.remove();
@@ -158,10 +158,11 @@ function submit(user,btn){
     tone(sess.combo>=3?[660,880,1175]:[660,990]);const cb=sess.combo>=3&&sess.combo%3===0;speak(cb?'combo':pick(['ok1','ok2','ok3','ok4']));
     fb.innerHTML=`<div class="fb ok pop"><div class="big">${sess.combo>=3?NAME+'、すごい！':'せいかい！'} ${g?'⭐'.repeat(g):''}</div>${cb?`<div>${sess.combo}れんぞく！ボーナス⭐</div>`:''}${sess.hint?'<div>ヒントなしでもできるかな？</div>':''}</div>`;
     const hb=$('#hintb');if(hb)hb.remove();
-    const go=(fast)=>{const brq=!sess.brAsked&&bridgeFor(q);
+    const ab=aibouDue(q),adv=()=>{if(ab)aibouTurn(q.skill,()=>{if(sess){sess.i++;nextQ()}});else{sess.i++;nextQ()}};
+    const go=(fast)=>{const brq=!ab&&!sess.brAsked&&bridgeFor(q);
       if(brq){sess.brAsked=1;setTimeout(()=>{if(sess&&!PL)bridgeAsk(brq,()=>{if(sess){sess.i++;nextQ()}})},fast?600:cb?1700:1300)}
-      else setTimeout(()=>{if(sess&&sess.locked&&sess.results[sess.i]&&!PL&&!document.querySelector('.brwrap')){sess.i++;nextQ()}},fast?900:cb?1700:1200)};
-    const wy=!sess.hint&&!sess.item.rev&&whyFor(q);
+      else setTimeout(()=>{if(sess&&sess.locked&&sess.results[sess.i]&&!PL&&!document.querySelector('.brwrap'))adv()},fast?900:cb?1700:1200)};
+    const wy=!ab&&!sess.hint&&!sess.item.rev&&whyFor(q);
     if(wy&&(q.lv>=2||Math.random()<.5)&&(sess.whyN||0)<3){sess.whyN=(sess.whyN||0)+1;setTimeout(()=>{if(sess&&sess.q===q)askWhy(q,wy,()=>go(1))},cb?1500:1000)}else go();
   }else{sess.combo=0;tone([330,247],.16);speak(pick(['ng1','ng2','ng3']));
     const again=!sess.item.retry&&sess.retryN<3;if(again){sess.retryN++;sess.queue.splice(Math.min(sess.i+3,sess.queue.length),0,{id:q.skill,force:q.vt,retry:1})}
@@ -265,6 +266,10 @@ function zukan(){closeLayers();const n=ISL.filter(i=>S.items['t_'+i.id]).length;
   $('#bk').onclick=home;
   document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const i=ISLM[b.dataset.z];sheet(`<div class="trbig">${i.tr[0]}</div><h3 class="sh3" style="text-align:center">${i.tr[1]}</h3><p class="note" style="text-align:center">${i.name}の たからもの。<br>${i.tr[2]}</p><button class="btn" id="shx">とじる</button>`);$('#shx').onclick=closeLayers})}
 /* ---------- きろく ---------- */
+/* ページの中で たしかめる（claude.ai の中では confirm() が止められているため） */
+function askIn(el,msg,okLabel,onOk){if(!el)return;el.innerHTML=`<div class="card askin" style="margin-top:8px"><p class="note" style="font-weight:700"></p><div class="row2"><button class="btn" data-ask="no">やめる</button><button class="btn main" data-ask="ok"></button></div></div>`;
+  el.querySelector('p').textContent=msg;const ok=el.querySelector('[data-ask=ok]');ok.textContent=okLabel;
+  el.querySelector('[data-ask=no]').onclick=()=>{el.innerHTML=''};ok.onclick=()=>{el.innerHTML='';onOk()};ok.scrollIntoView({block:'nearest'})}
 function recView(){closeLayers();
   const f=focusMap();
   const chains=SK.filter(k=>status(k.id)==='weak').map(k=>{const pre=Object.keys(f).filter(p=>f[p].because===k.id);
@@ -308,6 +313,7 @@ function recView(){closeLayers();
     <p class="note">${STORE_OK?'✓ いまは この端末のブラウザに 保存できています。':'⚠ この端末に 保存できていません。いますぐ 書き出してください。'}　ブラウザのデータが消えたときや、別の端末へ移すときに使います。${lb?`前回の書き出し：${lb.getMonth()+1}月${lb.getDate()}日`:'まだ 書き出したことがありません。'}</p>
     <div class="row2"><button class="btn" id="exp">書き出す</button><button class="btn" id="imp">読み込む</button></div>
     <div id="bkarea"></div></div>
+  ${paceCard()}
   <div class="card" style="margin-top:14px"><h3 class="h3s">しまるの声</h3>
     <p class="note">いまの声：<b>${vm==='clips'?`Irodori-TTSで作った しまるの声（${Object.keys(VOICE_CLIPS).length}セリフ）。せつめいの読み上げは 端末の声`:vm==='live'?'Googleの音声合成（その場で作成）':'端末の声を 高くして 代用中'}</b></p>
     <details><summary>Googleの音声合成を その場で使う（自分のサイトに置いたとき用）</summary>
@@ -317,20 +323,21 @@ function recView(){closeLayers();
       <div class="row2"><label class="fld">高さ<input id="gp" type="number" step="1" min="-20" max="20" value="${g.pitch==null?6:g.pitch}"></label><label class="fld">はやさ<input id="gr" type="number" step=".05" min=".5" max="2" value="${g.rate||1.05}"></label></div>
       <div class="row2"><button class="btn" id="gsave">保存して 試す</button><button class="btn" id="gclr">キーを 消す</button></div><p class="note" id="gmsg"></p></details>
     <button class="btn" id="vtest" style="margin-top:10px">🔊 しまるの声を 聞く</button></div>
-  <button class="btn" id="reset" style="margin-top:14px;font-size:1rem">記録をぜんぶ消す</button>`;
+  <button class="btn" id="reset" style="margin-top:14px;font-size:1rem">記録をぜんぶ消す</button><div id="rsmsg"></div>`;
   $('#bk').onclick=home;
   $('#vtest').onclick=()=>{unlockAudio();speak('hi2')};
   $('#exp').onclick=()=>{const c=exportCode();$('#bkarea').innerHTML=`<p class="note">この文字を コピーして、メモやメールなど 消えない所に 保存してください。</p><textarea class="code" id="bkc" readonly>${c}</textarea><button class="btn" id="cp">コピーする</button>`;
     const ta=$('#bkc');ta.focus();ta.select();$('#cp').onclick=()=>{ta.select();let done=false;try{done=document.execCommand('copy')}catch(e){}
       if(navigator.clipboard)navigator.clipboard.writeText(c).then(()=>{$('#cp').textContent='コピーしました'}).catch(()=>{$('#cp').textContent=done?'コピーしました':'うまく コピーできません。文字を 長おしして コピーしてください'});else $('#cp').textContent=done?'コピーしました':'文字を 長おしして コピーしてください'}};
-  $('#imp').onclick=()=>{$('#bkarea').innerHTML=`<p class="note">書き出した文字を はりつけてください。いまの記録は 上書きされます。</p><textarea class="code" id="bki" placeholder="SHIMARU1:…"></textarea><button class="btn main" id="doimp">読み込む</button><p class="note" id="imsg"></p>`;
-    $('#doimp').onclick=()=>{const r=importCode($('#bki').value);if(!r.ok){$('#imsg').textContent=r.msg;return}
-      if(!confirm(`星 ${r.data.stars}こ の記録を 読み込みます。いまの記録は 上書きされます。よろしいですか？`))return;S=r.data;save();home()}};
+  $('#imp').onclick=()=>{$('#bkarea').innerHTML=`<p class="note">書き出した文字を はりつけてください。いまの記録は 上書きされます。</p><textarea class="code" id="bki" placeholder="SHIMARU1:…"></textarea><button class="btn main" id="doimp">読み込む</button><p class="note" id="imsg"></p><div id="imask"></div>`;
+    $('#doimp').onclick=()=>{const r=importCode($('#bki').value);if(!r.ok){$('#imsg').textContent=r.msg;return}$('#imsg').textContent='';
+      askIn($('#imask'),`星 ${r.data.stars}こ の記録を 読み込みます。いまの記録は 上書きされます。よろしいですか？`,'読み込む',()=>{S=r.data;save();home()})}};
   $('#gsave').onclick=async()=>{const k=$('#gk').value.trim();if(!k){$('#gmsg').textContent='キーを 入れてください。';return}
     setGcfg({key:k,voice:$('#gv').value.trim()||'ja-JP-Neural2-B',pitch:Number($('#gp').value),rate:Number($('#gr').value)||1.05});G_FAIL=false;G_CACHE.clear();$('#gmsg').textContent='ためしています…';
     try{await gSynth('やっほー、ぼく しまる！');$('#gmsg').textContent='つながりました。';unlockAudio();speak('やっほー、ぼく しまる！')}catch(e){$('#gmsg').textContent='つながりませんでした（'+(e&&e.message||'通信できません')+'）。端末の声を 使います。'}};
   $('#gclr').onclick=()=>{setGcfg(null);G_FAIL=false;recView()};
-  $('#reset').onclick=()=>{if(confirm('星・しまる・島・きせかえ・記録を ぜんぶ消します。よろしいですか？（先に バックアップを とることを おすすめします）')){S=fill(blank());S.v=4;save();home()}};
+  paceBind();
+  $('#reset').onclick=()=>{askIn($('#rsmsg'),'星・しまる・島・きせかえ・記録を ぜんぶ消します。よろしいですか？（先に バックアップを とることを おすすめします）','ぜんぶ消す',()=>{S=fill(blank());S.v=4;save();home()})};
 }
 if(typeof document!=='undefined')document.addEventListener('keydown',e=>{
   if(PL){if(e.key==='Escape')closeVideo();else if(e.key===' '){e.preventDefault();$('#pvp').click()}else if(e.key==='ArrowRight')$('#pvn').click();else if(e.key==='ArrowLeft')$('#pvb').click();return}

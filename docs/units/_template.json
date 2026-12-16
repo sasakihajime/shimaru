@@ -1,0 +1,51 @@
+{
+  "schema": 3,
+  "id": "スキルid（src/sansu.js か src/rika_q.js と同じ）",
+  "name": "単元名",
+  "grade": 3,
+  "subject": "sansu または rika",
+  "status": "draft",
+  "updated": "YYYY-MM-DD",
+  "core": ["この単元の核の考え方（concepts.json の ideas から1〜2個）"],
+  "reviewed": {"facts": {"by": null, "on": null}, "kid": {"by": null, "on": null}},
+  "mugi_questions": [],
+  "picks": [{"ref": "cards の id", "why": "選んだ理由（本人に関係する・予想できる・5分でできる）"}],
+  "cards": [
+    {
+      "id": "短い英字",
+      "type": "hee / try / nazo / story",
+      "when": "hook（つかみ）/ after（習ったあと）/ bridge（橋）",
+      "needs": ["前提のスキルid（なければ空）"],
+      "ask": {"q": "先に出す問い（kid の書き方）", "choices": ["予想の選択肢を2〜3"]},
+      "how": "（try のとき）大人向けのやり方。理科なら safety と season も書く",
+      "reveal": "答えとおどろき（kid の書き方、1〜3文）",
+      "next": "つぎに気になること（kid の書き方）",
+      "fact": "大人向けの事実",
+      "quote": "出典の該当箇所（100字以内）",
+      "wow": 2,
+      "concepts": ["核以外のタグ、2個まで"],
+      "basis": "source / calc",
+      "sources": ["出典の key"],
+      "log": []
+    }
+  ],
+  "curriculum": {"ref": "", "summary": "解説の本文（ページ番号つき）", "quote": "", "sources": [], "note": "", "game_match": ""},
+  "history": [
+    {
+      "id": "h_xxx", "era": "", "place": "", "entity": "entities.json の id（あれば）",
+      "title": "", "detail": "大人向け", "quote": "",
+      "story": {"basis": "source（出典に書いてある）/ guess（推測。子どもには出さない）", "who": "", "did": "", "kid": ""},
+      "kid": "", "confidence": "high / mid / low", "concepts": [], "sources": [], "note": ""
+    }
+  ],
+  "reserve": [{"id": "r_xxx", "fact": "", "kid": "", "kid_ok": false, "concepts": [], "sources": []}],
+  "uses": [{"id": "u01", "type": "", "scene": "", "example": "", "kid": "", "concepts": [], "basis": "calc", "sources": []}],
+  "links_math": [{"id": "l01", "skill": null, "grade": 4, "topic": "", "relation": "prereq / same_structure / extends / story", "how": "", "kid": "", "concepts": []}],
+  "links_subjects": [{"id": "s01", "subject": "rika / shakai / ongaku / taiiku / seikatsu / kokugo / sansu", "skill": null, "topic": "", "how": "", "strength": "school / life", "kid": "", "concepts": [], "sources": []}],
+  "misconceptions": [{"id": "m01", "name": "", "detail": "", "example_wrong": "", "fix": "", "concepts": [], "sources": []}],
+  "talk": {"dinner": [], "faq": [{"q": "", "a": ""}]},
+  "game_ideas": {"hooks": [], "nozoki": [], "bridge": [], "why": [], "themes": []},
+  "sources": [
+    {"key": "", "title": "", "author": "", "year": "", "url": "", "tier": "original / institution / web", "checked": {"how": "fulltext / snippet / abstract / none", "date": "YYYY-MM-DD"}, "note": ""}
+  ]
+}
