@@ -132,3 +132,16 @@ details.design summary{cursor:pointer}details.design{margin-bottom:12px}
 .abteach{margin-top:10px}.abw{display:block;margin-top:10px;font-size:.88rem}.abw input{display:block;width:100%;margin-top:4px;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid var(--ink)}
 .paceopt{display:block;margin:8px 0;padding:8px 10px;border-radius:12px;background:var(--bg)}.paceopt input{margin-right:6px}.paceopt small{display:block;font-size:.82rem;margin-top:2px}
 .abwrap .card{max-height:calc(100dvh - 24px);overflow:auto}
+/* 授業（単元に入る前） */
+.lstag{font-weight:900;font-size:.9rem;background:var(--sand);border:2px solid var(--line);border-radius:99px;padding:3px 10px}
+.lscard{padding:12px}
+.lsboard{position:relative;width:340px;max-width:100%;margin:10px auto 6px;background:#2f5d50;border:6px solid #8a5a2b;border-radius:14px;overflow:hidden}
+.lsit{position:absolute;font-size:21px;line-height:1;transition:left .35s ease,top .35s ease;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.lsplate{position:absolute;bottom:6px;height:118px;border-radius:50% 50% 14px 14px/30% 30% 14px 14px;background:rgba(255,255,255,.16);border:2px dashed rgba(255,255,255,.45);transition:background .3s}
+.lsplate.miss{background:rgba(255,92,134,.55)}
+.lswho{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#fff;font-size:.72rem;font-weight:700;line-height:1.1}.lswho span{display:block}
+.lscount{position:absolute;right:8px;top:82px;color:#fff;font-weight:900;font-size:.85rem;opacity:.9}
+.lsnote{min-height:8px;margin:6px 0;font-weight:700}.lsnote>div{background:#fff8dc;border:2px solid var(--sand);border-radius:12px;padding:6px 10px}
+.lsc{margin-top:6px}.lsform{justify-content:center;flex-wrap:wrap;margin-bottom:8px}.lsform .blank{min-width:2.2em}
+.lsbook{background:#fff8dc;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;margin-bottom:8px}
+.lsquiz{color:#fff;font-size:2.2rem;text-align:center;padding-top:60px}.lsquiz small{font-size:.9rem}

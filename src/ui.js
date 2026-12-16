@@ -88,7 +88,7 @@ function start(mode,arg){
   if(!queue.length){home();return}
   if(mode==='isle'){S.lastIsl[ISLM[arg].subj]=arg;save()}
   sess={mode,arg,queue,i:0,results:[],combo:0,best:0,gained:0,hints:0,retryN:0,avoid:new Set(),used:new Set(),lvl:{},exSeen:new Set(),lv0:level(S.stars),open0:ISL.filter(i=>unlocked(i.id)).map(i=>i.id)};
-  paceLog('s');save();speak(mode==='train'?'train':'go');nextQ();
+  paceLog('s');save();speak(mode==='train'?'train':'go');const lsk=lessonFor();if(lsk)runLesson(lsk,()=>{if(sess)nextQ()});else nextQ();
 }
 function nextQ(){
   if(sess.i>=sess.queue.length){result();return}

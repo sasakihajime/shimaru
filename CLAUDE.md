@@ -14,7 +14,8 @@
 python3 tools/build.py        # src/ → dist/shimaru.html（公開用）と dist/game.js（テスト用）
 node tests/check.js 300       # 全スキル×300問：答え・選択肢・わな・説明アニメの整合
 node tests/repeat.js 300      # 島ごとの 8問セッションで 同じ問題が出ないか（0% が合格）
-python3 tests/smoke.py        # ブラウザで全部の島を通しで遊ばせ、エラーが出ないか（playwright）
+python3 tests/smoke.py        # ブラウザで全部の島を通しで遊ばせ、エラーが出ないか（playwright。授業はとばす）
+python3 tests/lesson.py       # 授業を3コース通しで動かす（クラウドでは CHROMIUM=/opt/pw-browsers/chromium）
 npm test                      # build + check + repeat
 ```
 変更したら最低 `npm test`。画面やアニメに触れたら `smoke.py` と、playwright のスクリーンショットで目で確かめる。
@@ -40,6 +41,7 @@ npm test                      # build + check + repeat
 | rika_ex.js / rika_ex2.js | 理科の説明（現象を動かすアニメ）。rika_ex2 は rika_ex の `EX.*` を包んで拡張している |
 | bridge.js | 考え方の「わざ」`WAZA`・算数と理科の「橋」`BR`・のぞき問題 `NZ`・つながり画面 |
 | aibou.js | しまると いっしょに（ペースの3パターン `PACES`、しまるの あたま `MIND`、相棒交代型の「しまるの番」）。記録は `S.pace`・`S.mind`（しまるのノート）・`S.paceLog` |
+| lesson.js | 単元に入る前の授業 `LESSON`（いまは g3_divr。じっくり・ふつう・ちょっと）。台本は `docs/lessons/` 。記録は `S.lesson` |
 | ui.js | 画面（ホーム・地図・問題・結果・たからばこ・きろく）と `module.exports`（テスト用） |
 | base.css / new.css / template.html | 見た目と HTML のわく |
 | assets/voice/clips.js | しまるの声 33本（Irodori-TTS で Mac 上で生成 → MP3 化）。build 時に voice.js へ差しこむ |
