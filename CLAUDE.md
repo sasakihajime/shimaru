@@ -90,3 +90,4 @@ npm test                      # build + check + repeat
 
 ## これからやること
 - `docs/roadmap.md` を見る（単元に入る前の「授業」機能の案など）。
+- じゅぎょうの目的と原則は `docs/lesson-concept.md`。授業やしまるの役に触れるときは先に読む。
