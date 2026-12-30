@@ -460,7 +460,7 @@ function speakThen(text,minMs,done){const id=++PL.id,t0=Date.now(),fallback=2200
   PL.id=id}
 function openVideo(q,onClose){let sc=null;try{sc=buildScene(q)}catch(e){console.error(e)}if(!sc)return;
   const k=SKM[q.skill];st(q.skill).vid=(st(q.skill).vid||0)+1;save();
-  openPlayer({sc,chip:k.subj==='rika'?'りか':k.g+'年',chipCls:'g'+k.g,title:'🎬 '+k.name,prob:`<span class="pv-tag">もんだい</span>${probCard(q)}`,onClose})}
+  openPlayer({sc,chip:k.subj==='rika'?'りか':k.g+'年',chipCls:'g'+k.g,title:'📖 黒板：'+k.name,prob:`<span class="pv-tag">もんだい</span>${probCard(q)}`,onClose})}
 /* opts: sc, chip, chipCls, title, prob(html), onClose, memoTitle, endLine */
 function openPlayer(o){const sc=o.sc;
   PL={sc,i:-1,playing:true,id:0,onClose:o.onClose,ended:false,ans:{},o};
@@ -468,7 +468,7 @@ function openPlayer(o){const sc=o.sc;
   el.innerHTML=`<div class="pv-in${o.glimpse?' glimpse':''}"><div class="pv-top"><span class="gchip ${o.chipCls||'g3'}">${o.chip}</span><b>${o.title}</b><button class="ghost" id="pvx">とじる</button></div>
     ${o.prob?`<div class="pv-prob">${o.prob}</div>`:''}
     <div class="pv-stage" id="pvs">${sceneSVG(sc)}</div>
-    <div class="pv-capw"><svg class="pv-pet" viewBox="-40 -62 80 66" width="54" height="46">${petSVG(Math.max(1,level(S.stars)),S.wear)}</svg><div class="pv-cap" id="pvc" aria-live="polite"></div></div>
+    <div class="pv-capw"><div class="pv-board" aria-hidden="true">📖<small>黒板</small></div><div class="pv-cap" id="pvc" aria-live="polite"></div></div>
     <div id="pvq"></div>
     <div class="pv-memo" id="pvm2"></div>
     <div class="prog" id="pvd"></div>

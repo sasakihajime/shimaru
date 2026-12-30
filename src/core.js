@@ -73,7 +73,7 @@ const LS='sansu-shima-v1';
 let STORE_OK=true;
 function testStore(){try{localStorage.setItem('shimaru-test','1');const ok=localStorage.getItem('shimaru-test')==='1';localStorage.removeItem('shimaru-test');return ok}catch(e){return false}}
 function blank(){return {stars:0,sk:{},sessions:0,sound:true}}
-function fill(o){o.sk=o.sk||{};o.isl=o.isl||{};o.items=o.items||{};o.wear=o.wear||{};o.seen=o.seen||{};o.lastIsl=o.lastIsl||{};o.br=o.br||{};o.brMiss=o.brMiss||{};o.far=o.far||{};o.stars=o.stars||0;if(o.sound==null)o.sound=true;return o}
+function fill(o){o.sk=o.sk||{};o.isl=o.isl||{};o.items=o.items||{};o.wear=o.wear||{};o.seen=o.seen||{};o.lastIsl=o.lastIsl||{};o.br=o.br||{};o.brMiss=o.brMiss||{};o.far=o.far||{};o.mind=o.mind||{};o.lesson=o.lesson||{};o.paceLog=o.paceLog||{};o.stars=o.stars||0;if(o.sound==null)o.sound=true;return o}
 function load(){try{const r=localStorage.getItem(LS);if(r){const o=JSON.parse(r);if(o&&o.sk)return fill(o)}}catch(e){}return fill(blank())}
 let S=load();
 function save(){try{localStorage.setItem(LS,JSON.stringify(S));STORE_OK=true}catch(e){STORE_OK=false}}

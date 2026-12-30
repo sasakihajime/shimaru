@@ -1,0 +1,118 @@
+{
+  "about": "tools/check_units.py --write が作る索引。手で直さない。タグ → [単元:節:項目id]",
+  "tags": {
+    "amari": [
+      "g3_divr:core"
+    ],
+    "angou": [
+      "g3_divr:reserve:r_internet",
+      "g3_divr:uses:u14",
+      "g3_divr:uses:u17"
+    ],
+    "asobi": [
+      "g3_divr:cards:mini105",
+      "g3_divr:cards:sunzi23",
+      "g3_divr:history:h_sunzi",
+      "g3_divr:history:h_jinkoki",
+      "g3_divr:links_math:l14",
+      "g3_divr:links_subjects:s05"
+    ],
+    "dougu": [
+      "g3_divr:cards:nicchi",
+      "g3_divr:history:h_warizansho",
+      "g3_divr:history:h_jinkoki",
+      "g3_divr:links_math:l05",
+      "g3_divr:links_subjects:s05"
+    ],
+    "ikimono": [
+      "g3_divr:uses:u04",
+      "g3_divr:links_subjects:s01",
+      "g3_divr:links_subjects:s02",
+      "g3_divr:links_subjects:s03"
+    ],
+    "kaeru": [
+      "g3_divr:links_math:l04",
+      "g3_divr:links_subjects:s02"
+    ],
+    "kimari": [
+      "g3_divr:cards:mini105",
+      "g3_divr:cards:collatz",
+      "g3_divr:history:h_euclid",
+      "g3_divr:uses:u16"
+    ],
+    "kotoba": [
+      "g3_divr:cards:nicchi",
+      "g3_divr:history:h_warizansho",
+      "g3_divr:history:h_obelus",
+      "g3_divr:reserve:r_obelus",
+      "g3_divr:links_subjects:s09"
+    ],
+    "koyomi": [
+      "g3_divr:cards:birthday",
+      "g3_divr:cards:calendar7",
+      "g3_divr:uses:u08",
+      "g3_divr:uses:u15",
+      "g3_divr:links_subjects:s04"
+    ],
+    "kuraberu": [
+      "g3_divr:history:h_egypt"
+    ],
+    "matomari": [
+      "g3_divr:cards:sunzi23",
+      "g3_divr:uses:u01",
+      "g3_divr:uses:u02",
+      "g3_divr:uses:u03",
+      "g3_divr:uses:u04",
+      "g3_divr:uses:u05",
+      "g3_divr:uses:u06",
+      "g3_divr:uses:u07",
+      "g3_divr:links_math:l01",
+      "g3_divr:links_math:l02",
+      "g3_divr:links_subjects:s01",
+      "g3_divr:links_subjects:s06"
+    ],
+    "meguru": [
+      "g3_divr:cards:birthday",
+      "g3_divr:cards:calendar7",
+      "g3_divr:uses:u08",
+      "g3_divr:uses:u09",
+      "g3_divr:uses:u10",
+      "g3_divr:uses:u11",
+      "g3_divr:uses:u15",
+      "g3_divr:links_math:l04",
+      "g3_divr:links_math:l14",
+      "g3_divr:links_subjects:s04"
+    ],
+    "nakama": [
+      "g3_divr:cards:collatz",
+      "g3_divr:links_math:l11",
+      "g3_divr:links_math:l13"
+    ],
+    "tabemono": [
+      "g3_divr:uses:u12",
+      "g3_divr:links_subjects:s08"
+    ],
+    "tashikame": [
+      "g3_divr:reserve:r_bus",
+      "g3_divr:links_math:l06",
+      "g3_divr:links_math:l07",
+      "g3_divr:links_math:l08",
+      "g3_divr:links_subjects:s03",
+      "g3_divr:links_subjects:s09",
+      "g3_divr:misconceptions:m01",
+      "g3_divr:misconceptions:m02",
+      "g3_divr:misconceptions:m03",
+      "g3_divr:misconceptions:m04",
+      "g3_divr:misconceptions:m05",
+      "g3_divr:misconceptions:m06"
+    ],
+    "wakeru": [
+      "g3_divr:history:h_egypt",
+      "g3_divr:reserve:r_ahmes",
+      "g3_divr:uses:u12",
+      "g3_divr:uses:u13",
+      "g3_divr:links_subjects:s07",
+      "g3_divr:links_subjects:s08"
+    ]
+  }
+}

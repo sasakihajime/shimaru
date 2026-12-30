@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'src')
 # 読みこみ順に意味がある（あとの部品が 前の部品の関数・定数を つかう）
 JS = ['util.js', 'fig.js', 'fig2.js', 'sansu.js', 'rika_fig.js', 'rika_fig2.js', 'rika_q.js', 'why.js',
-      'core.js', 'pet.js', 'voice.js', 'ex.js', 'ex2.js', 'rika_ex.js', 'rika_ex2.js', 'bridge.js', 'ui.js']
+      'core.js', 'pet.js', 'voice.js', 'ex.js', 'ex2.js', 'rika_ex.js', 'rika_ex2.js', 'bridge.js', 'aibou.js', 'lesson.js', 'ui.js']
 CSS = ['base.css', 'new.css']
 
 def rd(p):
