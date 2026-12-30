@@ -82,7 +82,8 @@ function runLesson(sk,done){const R=lessonRec(sk),course=lessonCourse(sk),L=LESS
       ['❌ ちがう',()=>{bub('え、ちがうの？ どこが ちがうか、教えて！');setTimeout(()=>sJ8(0),400)}]])})};
   const sJ8=(tries)=>{const I=MIND[sk].ideas.small,opts=shuffle([I.ok,...I.ng]);log.tt=tries+1;
     ctl.innerHTML=`<div class="whyt">しまるに どう 教える？</div><div class="choices wide">${opts.map((o,i)=>`<button class="choice" data-t="${i}">${esc(o)}</button>`).join('')}</div>
-      ${tries?`<p class="note">📖 のこりの 数と、くばる ひきの 数（${sc.b}）を くらべて みよう。</p>`:''}`;
+      ${tries?`<p class="note">📖 のこりの 数と、くばる ひきの 数（${sc.b}）を くらべて みよう。</p><button class="btn vid" id="lsex">📖 黒板で にた もんだいを 見る</button>`:''}`;
+    const ex=$('#lsex');if(ex)ex.onclick=()=>openVideo(makeQ(sk,{force:1}),()=>{});
     ctl.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.t];
       if(o!==I.ok){b.classList.add('picked-ng');tone([392,330],.12);bub('うーん、それだと まだ わからないや。ほかの 言い方で 教えて？');setTimeout(()=>sJ8(tries+1),1100);return}
       b.classList.add('picked-ok');tone([660,990,1320]);

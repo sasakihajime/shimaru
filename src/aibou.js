@@ -71,10 +71,10 @@ function aibouTurn(sk,done){const P=aibouProblem(sk);if(!P){done();return}
     if(!P.wrong&&sayOk){S.stars++;sess.gained++;save();tone([660,990]);
       say(`やった！ むぎさんに 教えてもらった「${M.ideas[P.idea].name}」を つかったよ。`);fb.innerHTML=`<div class="fb ok pop">しまるも せいかい！ ⭐</div>`;nextBtn()}
     else if(!P.wrong&&!sayOk){say('そうかな？ 黒板で たしかめて みよう。');
-      fb.innerHTML=`<button class="btn vid" id="abv">🎬 たしかめる</button>`;el.querySelector('#abv').onclick=()=>check(()=>{fb.innerHTML=`<div class="fb ok pop">たしかめたら、しまるの 答えで あってたね。</div>`;say('あってた みたい！ よかった。');nextBtn()})}
+      fb.innerHTML=`<button class="btn vid" id="abv">📖 黒板で たしかめる</button>`;el.querySelector('#abv').onclick=()=>check(()=>{fb.innerHTML=`<div class="fb ok pop">たしかめたら、しまるの 答えで あってたね。</div>`;say('あってた みたい！ よかった。');nextBtn()})}
     else if(P.wrong&&!sayOk){S.stars++;sess.gained++;save();tone([660,990]);say('え、ちがうの？ どこが ちがうか、しまるに 教えて！');teach()}
     else{say('ほんと？ 黒板で たしかめて みよう。');
-      fb.innerHTML=`<button class="btn vid" id="abv">🎬 たしかめる</button>`;el.querySelector('#abv').onclick=()=>check(()=>{showRight();say('あれ、しまるの 答え、ちがってた みたい。どこが ちがったか、教えて くれる？');teach()})}});
+      fb.innerHTML=`<button class="btn vid" id="abv">📖 黒板で たしかめる</button>`;el.querySelector('#abv').onclick=()=>check(()=>{showRight();say('あれ、しまるの 答え、ちがってた みたい。どこが ちがったか、教えて くれる？');teach()})}});
   /* 教える：理由を えらぶ（＋自分の ことば）。正しい 理由を 教えてもらえたら、しまるは わかる */
   function teach(tries){tries=tries||0;const I=M.ideas[P.idea],opts=shuffle([I.ok,...I.ng]);
     fb.innerHTML=`<div class="abteach pop"><div class="whyt">どう 教える？</div>
@@ -87,7 +87,7 @@ function aibouTurn(sk,done){const P=aibouProblem(sk);if(!P){done();return}
         say(`わかった！ ${I.name}、なんだね。ありがとう、むぎさん！`);nextBtn()}
       else{b.classList.add('picked-ng');tone([440,392],.12);
         if(tries>=1){say('うーん、まだ わからないや。黒板で いっしょに やって みよう。');
-          fb.insertAdjacentHTML('beforeend',`<button class="btn vid" id="abv">🎬 いっしょに やってみる</button>`);el.querySelector('#abv').onclick=()=>check(()=>teach(tries+1))}
+          fb.insertAdjacentHTML('beforeend',`<button class="btn vid" id="abv">📖 黒板で いっしょに やってみる</button>`);el.querySelector('#abv').onclick=()=>check(()=>teach(tries+1))}
         else{say('うーん、それだと まだ わからないや。ほかの 言い方で 教えて？');setTimeout(()=>teach(tries+1),900)}}})}
 }
 

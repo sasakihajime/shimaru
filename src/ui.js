@@ -72,14 +72,14 @@ function starRow(n,big){return `<span class="stars${big?' big':''}">${[0,1,2].ma
 function islSheet(id){const i=ISLM[id],op=unlocked(id),f=focusMap();
   if(!op){sheet(`<div class="qskill">きりの島</div><h3 class="sh3">？？？</h3><p class="note">まだ きりの中。${i.need.map(n=>`「${ISLM[n].name}」`).join('と')}で ★を とると 見えてくるよ。</p><button class="ghost" id="shx">とじる</button>`);$('#shx').onclick=closeLayers;speak('fog');return}
   const el=sheet(`<div class="ishead"><span class="isic">${i.ic}</span><div><h3 class="sh3">${i.name}</h3>${starRow(islStars(id),1)}</div></div>
-    <ul class="sklist">${i.sk.map(k=>`<li><span class="st ${status(k)}">${f[k]?(f[k].type==='weak'?'にがて':'たしかめ'):STL[status(k)]}</span><b>${SKM[k].name}</b><button class="minivid" data-v="${k}">🎬 せつめい</button></li>`).join('')}</ul>
+    <ul class="sklist">${i.sk.map(k=>`<li><span class="st ${status(k)}">${f[k]?(f[k].type==='weak'?'にがて':'たしかめ'):STL[status(k)]}</span><b>${SKM[k].name}</b><button class="minivid" data-v="${k}">📖 黒板</button></li>`).join('')}</ul>
     <p class="note">8もん ちょうせん：5もん せいかいで★、7もんで★★、ぜんぶ せいかい（ヒントなし）で★★★。★が ふえると たからばこが もらえるよ。</p>
     <div class="stack"><button class="btn main" id="shq">ちょうせんする<small>8もん</small></button><button class="ghost" id="shx">とじる</button></div>`);
   $('#shx').onclick=closeLayers;$('#shq').onclick=()=>{closeLayers();start('isle',id)};
   el.querySelectorAll('.minivid').forEach(b=>b.onclick=()=>{closeLayers();openVideo(makeQ(b.dataset.v))});$('#shq').focus()}
 function tileSheet(id){const k=SKM[id],s=status(id);
   sheet(`<div class="qskill"><span class="gchip g${k.g}">${k.g}年</span>${STL[s]}</div><h3 class="sh3">${k.name}</h3>
-  <div class="stack"><button class="btn main" id="shq">もんだいをとく<small>8もん</small></button><button class="btn vid" id="shv">🎬 せつめいを見る</button><button class="ghost" id="shx">とじる</button></div>`);
+  <div class="stack"><button class="btn main" id="shq">もんだいをとく<small>8もん</small></button><button class="btn vid" id="shv">📖 黒板で 見る</button><button class="ghost" id="shx">とじる</button></div>`);
   $('#shx').onclick=closeLayers;$('#shq').onclick=()=>{closeLayers();start('one',id)};$('#shv').onclick=()=>{closeLayers();openVideo(makeQ(id))};$('#shq').focus()}
 /* ---------- もんだい ---------- */
 function start(mode,arg){
@@ -105,7 +105,7 @@ function formHTML(){const q=sess.q;return q.form.map(x=>typeof x==='number'?`<bu
 function sessTitle(){if(sess.mode==='isle'){const i=ISLM[sess.arg];return `${i.ic} ${i.name}`}if(sess.mode==='adv')return `${SUBJ[sess.arg].icon} おまかせぼうけん`;if(sess.mode==='train')return '💪 とっくん';return '🏝️ れんしゅう'}
 function renderQ(){
   const q=sess.q,k=SKM[q.skill];
-  const showEx=status(q.skill)==='new'&&!sess.exSeen.has(q.skill)&&!sess.item.rev&&!!buildScene(q);if(status(q.skill)!=='new')sess.exSeen.add(q.skill);
+  const showEx=!LESSON[q.skill]&&status(q.skill)==='new'&&!sess.exSeen.has(q.skill)&&!sess.item.rev&&!!buildScene(q);if(status(q.skill)!=='new')sess.exSeen.add(q.skill);
   const dots=sess.queue.map((_,i)=>`<i class="${i<sess.i?(sess.results[i]&&sess.results[i].ok?'ok':'ng'):i===sess.i?'now':''}"></i>`).join('');
   const hasDot=(q.keys||'').includes('.'),hasSl=(q.keys||'').includes('/'),multi=sess.user.length>1;
   $('#app').innerHTML=`
@@ -126,7 +126,7 @@ function renderQ(){
     <button class="key" data-k="0">0</button><button class="key" data-k="." ${hasDot?'':'disabled'}>.</button><button class="key" data-k="/" ${hasSl?'':'disabled'}>/</button><button class="key sub" data-k="next" ${multi?'':'disabled'}>つぎの□</button>
   </div>`}
   <div id="fb" aria-live="polite"></div>
-  ${showEx?`<button class="btn vid exb" id="exb">🎬 はじめての もんだい。さきに れいだいを 見る<small>すうじの ちがう 同じ型の もんだいで、とき方を 見られるよ</small></button>`:''}
+  ${showEx?`<button class="btn vid exb" id="exb">📖 はじめての もんだい。さきに 黒板で れいだいを 見る<small>すうじの ちがう 同じ型の もんだいで、とき方を 見られるよ</small></button>`:''}
   ${q.hint?`<button class="hintbtn" id="hintb">💡 ヒントを見る</button>`:''}`;
   if(showEx)$('#exb').onclick=()=>{sess.exSeen.add(q.skill);let eq,g=0;do{eq=makeQ(q.skill,{force:q.vt})}while(qsig(eq)===qsig(q)&&g++<15);$('#exb').remove();openVideo(eq,()=>{})};
   $('#quit').onclick=()=>{stopVoice();if(sess.results.filter(Boolean).length)result(true);else home()};
@@ -171,7 +171,7 @@ function submit(user,btn){
       ${trap?`<div>👀 ${trap.msg}</div>`:''}
       <div style="margin-top:4px">${q.explain||''}</div>
       ${again?'<div class="note" style="margin-top:4px">🔄 すうじを かえた にた問題が、すこしあとで もう1回 出るよ。</div>':''}
-      ${q.p?`<button class="btn vid" id="vd">🎬 しまるの せつめいを見る</button>`:''}
+      ${q.p?`<button class="btn vid" id="vd">📖 黒板で たしかめる</button>`:''}
       <button class="btn" id="nx">つぎへ</button></div>`;
     if($('#vd'))$('#vd').onclick=()=>openVideo(q,()=>{teachBtn();const n=$('#nx');if(n)n.focus()});
     const hb=$('#hintb');if(hb)hb.remove();
@@ -212,7 +212,7 @@ function result(quit){
   ${newly.length?`<div class="newisl pop">🗺️ あたらしい島が 見えた！ ${newly.map(i=>`<b>${i.ic} ${i.name}</b>`).join('、')}</div>`:''}
   <div class="card" style="margin-top:14px">
     ${good.length?`<div style="font-weight:900">◎ ばっちり</div><ul class="list">${good.map(k=>`<li>${SKM[k].name}</li>`).join('')}</ul>`:''}
-    ${more.length?`<div style="font-weight:900;margin-top:8px">△ もうすこし</div><ul class="list">${more.map(k=>`<li>${SKM[k].name}<button class="minivid" data-v="${k}">🎬 せつめい</button></li>`).join('')}</ul>`:''}
+    ${more.length?`<div style="font-weight:900;margin-top:8px">△ もうすこし</div><ul class="list">${more.map(k=>`<li>${SKM[k].name}<button class="minivid" data-v="${k}">📖 黒板</button></li>`).join('')}</ul>`:''}
     ${back.length?`<div class="note" style="margin-top:8px">とっくんでは、${back.map(k=>`${SKM[k].g}年の「${SKM[k].name}」`).join('、')}にもどってたしかめるよ。</div>`:''}
   </div>
   <div class="stack" style="margin-top:14px">
@@ -295,7 +295,7 @@ function recView(){closeLayers();
       <li><b>社会を読み解く算数</b>：「くらしの港」で、買いものの見つもり、ごみの量のグラフ、目もりのちがうグラフのくらべ方（情報の読みとり）、くじの当たりやすさ（データと確からしさ）などをあつかいます。</li>
       <li><b>理科と日常生活</b>：「くらしの町」で、分別にじしゃく、ソーラーパネルの向き、木かげのすずしさなど、学んだことをくらしに当てはめます。</li>
       <li><b>わけを言う（論証の芽）</b>：正解のあとにときどき「どうして？」と、理由をえらぶ問題が出ます。</li>
-      <li><b>口で説明する</b>：まちがえて説明アニメを見たあと、しまるに声でとき方を教えるボタンが出ます（AI時代に重視される、自分で考え言葉にする学び）。</li>
+      <li><b>口で説明する</b>：まちがえて黒板（説明アニメ）を見たあと、しまるに声でとき方を教えるボタンが出ます（AI時代に重視される、自分で考え言葉にする学び）。</li>
       <li><b>分野をこえてつなぐ</b>：理科を解いたあと、算数のどの「わざ」を使ったか自分で選ぶ「橋」（統合的な理解）。</li>
     </ul>
     <p class="note">これまで：「どうして？」${S.why?`${S.why.ok}/${S.why.n}`:'0/0'}　しまるに教えた ${S.teach||0}回。下の表の小さな字は、次の学習指導要領（案）の分野です。</p><p class="note">★の数は島の8問だけで決まります。復習と「もういちど」の問題は★に数えません。</p></details>

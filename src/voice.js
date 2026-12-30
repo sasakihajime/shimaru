@@ -34,7 +34,7 @@ function stopVoice(){auToken++;try{if(AU){AU.pause();AU.onended=null;AU.onerror=
 let jaVoice=null;
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^ja/i.test(v.lang));jaVoice=vs.find(v=>/Kyoko|O-ren|Google|Nanami|Haruka|Ayumi/i.test(v.name))||vs[0]||null}catch(e){}}
 if(typeof speechSynthesis!=='undefined'){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
-function browserSay(text,done){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayify(text));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.95;u.pitch=1.55;
+function browserSay(text,done){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayify(text));u.lang='ja-JP';if(jaVoice)u.voice=jaVoice;u.rate=.95;u.pitch=(typeof PL!=='undefined'&&PL)?1.05:1.55;/* 黒板（説明アニメ）は ふつうの高さ、しまるは 高い声 */
   u.onend=()=>done&&done(true);u.onerror=()=>done&&done(false);speechSynthesis.speak(u)}catch(e){done&&done(false)}}
 function playUrl(url,tok,done){if(!AU){done&&done(false);return}AU.onended=()=>{if(tok===auToken)done&&done(true)};AU.onerror=()=>{if(tok===auToken)done&&done(false)};AU.src=url;AU.play().catch(()=>{if(tok===auToken)done&&done(false)})}
 /* id か 文 を しまるの声で話す。done(ok) は 話しおわったら（または話せなかったら）よばれる */
